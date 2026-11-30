@@ -1,0 +1,296 @@
+// ——— 🌍 CONFIGURAÇÕES GLOBAIS ——— 🌍 //
+document.addEventListener("DOMContentLoaded", () => {
+  // Impede clique direito / menu de contexto na tela
+  document.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+  });
+
+  // Bloqueia arrastar elementos e imagens para fora ou salvar
+  document.addEventListener("dragstart", (e) => {
+    e.preventDefault();
+  });
+
+  // Bloqueia copiar, recortar e colar via eventos do navegador
+  ["copy", "cut", "paste"].forEach((evento) => {
+    document.addEventListener(evento, (e) => {
+      e.preventDefault();
+    });
+  });
+
+  // Bloqueia gesto de pinça com dois ou mais dedos no celular/tablet
+  document.addEventListener("touchstart", (e) => {
+    if (e.touches.length > 1) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  // Bloqueia zoom por duplo toque rápido na tela
+  let ultimoToque = 0;
+  document.addEventListener("touchend", (e) => {
+    const agora = Date.now();
+    if (agora - ultimoToque <= 300) {
+      e.preventDefault();
+    }
+    ultimoToque = agora;
+  }, { passive: false });
+
+  // Bloqueia atalhos de teclado comuns para inspeção, código-fonte, cópia e zoom
+  document.addEventListener("keydown", (e) => {
+    const tecla = e.key.toLowerCase();
+    const ctrlOuCmd = e.ctrlKey || e.metaKey;
+
+    if (
+      e.key === "F12" ||
+      (ctrlOuCmd && e.shiftKey && ["i", "j", "c"].includes(tecla)) ||
+      (ctrlOuCmd && ["u", "s", "c", "x", "a", "p", "+", "-", "=", "0"].includes(tecla))
+    ) {
+      e.preventDefault();
+    }
+  });
+
+  // Evita que erros não tratados quebrem o fluxo padrão do script na tela
+  window.addEventListener("error", (e) => {
+    e.preventDefault();
+  });
+
+  window.addEventListener("unhandledrejection", (e) => {
+    e.preventDefault();
+  });
+});
+
+// Carrossel automático de frases no topo
+document.addEventListener("DOMContentLoaded", () => {
+  const frases = document.querySelectorAll(".frase-topo");
+  if (frases.length <= 1) return;
+
+  let indiceAtual = 0;
+  const tempoTroca = 5000; // 5 segundos por frase
+
+  setInterval(() => {
+    const fraseAtual = frases[indiceAtual];
+    const proximoIndice = (indiceAtual + 1) % frases.length;
+    const proximaFrase = frases[proximoIndice];
+
+    // Faz a frase atual subir, desfocar e desaparecer
+    fraseAtual.classList.remove("ativa");
+    fraseAtual.classList.add("saindo");
+
+    // Prepara a próxima frase para entrar desembaçando
+    proximaFrase.classList.remove("saindo");
+    proximaFrase.classList.add("ativa");
+
+    // Limpa a classe de saída após a animação terminar
+    setTimeout(() => {
+      fraseAtual.classList.remove("saindo");
+    }, 700);
+
+    indiceAtual = proximoIndice;
+  }, tempoTroca);
+});
+
+// Faixa de parceiros em loop contínuo e perfeito
+document.addEventListener("DOMContentLoaded", () => {
+  const faixa = document.querySelector(".faixa-parceiros");
+  const trilha = document.querySelector(".trilha-parceiros");
+
+  if (!faixa || !trilha || faixa.dataset.loopPronto) return;
+
+  const itensOriginais = Array.from(trilha.children);
+  if (itensOriginais.length === 0) return;
+
+  // Clona os itens dentro da mesma trilha para formar a segunda metade idêntica
+  itensOriginais.forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    trilha.appendChild(clone);
+  });
+
+  function atualizarDistanciaLoop() {
+    // Aguarda fontes carregarem para medir a largura real em pixels
+    const larguraTotal = trilha.scrollWidth;
+    if (larguraTotal > 0) {
+      const metade = larguraTotal / 2;
+      trilha.style.setProperty("--distancia-loop", `${metade}px`);
+    }
+  }
+
+  atualizarDistanciaLoop();
+  window.addEventListener("resize", atualizarDistanciaLoop);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(atualizarDistanciaLoop);
+  }
+
+  faixa.dataset.loopPronto = "true";
+});
+
+// Cálculo de quantidade, extra do perfil (R$ 23,00), bônus + 600 MegaFunk, validação de e-mail e envio para o WhatsApp
+document.addEventListener("DOMContentLoaded", () => {
+  const btnDiminuir = document.getElementById("btn-diminuir-repertorio");
+  const btnAumentar = document.getElementById("btn-aumentar-repertorio");
+  const spanQtd = document.getElementById("qtd-repertorio");
+  const checkExtraPerfil = document.getElementById("check-musicas-perfil");
+  const caixaBonusMegafunk = document.getElementById("bonus-megafunk");
+  const statusBonusMegafunk = document.getElementById("status-bonus-megafunk");
+  const elTotal = document.getElementById("total-repertorio");
+  const elTextoBotao = document.getElementById("texto-botao-repertorio");
+  const btnComprar = document.getElementById("btn-comprar-repertorio");
+  const inputEmail = document.getElementById("email-repertorio");
+  const caixaEmail = inputEmail ? inputEmail.closest(".caixa-input-email") : null;
+  const erroEmail = document.getElementById("erro-email-repertorio");
+
+  if (!spanQtd || !checkExtraPerfil || !elTotal || !elTextoBotao || !btnComprar || !inputEmail) return;
+
+  const NUMERO_WHATSAPP = "5598988755520";
+  const PRECO_REPERTORIO = 7.99;
+  const PRECO_EXTRA_PERFIL = 23.0;
+  let quantidade = 1;
+
+  function formatarMoeda(valor) {
+    return valor.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+  }
+
+  function emailValido(valor) {
+    const emailLimpo = valor.trim().toLowerCase();
+    // Exige usuário + @ + domínio + ponto + extensão válida (ex: .com, .br, .net)
+    return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(emailLimpo);
+  }
+
+  function limparErroEmail() {
+    if (erroEmail) {
+      erroEmail.textContent = "";
+    }
+    if (caixaEmail) {
+      caixaEmail.classList.remove("invalido");
+    }
+  }
+
+  function mostrarErroEmail(mensagem) {
+    if (erroEmail) {
+      erroEmail.textContent = mensagem;
+    }
+    if (caixaEmail) {
+      caixaEmail.classList.add("invalido");
+    }
+  }
+
+  function atualizarVisualBonus(incluiuExtra) {
+    if (!caixaBonusMegafunk) return;
+
+    caixaBonusMegafunk.classList.toggle("ativo", incluiuExtra);
+    if (statusBonusMegafunk) {
+      statusBonusMegafunk.textContent = incluiuExtra ? "BÔNUS INCLUSO" : "COM A PASTA R$ 23";
+    }
+  }
+
+  function montarLinkWhatsApp(total, incluiuExtra, emailCliente) {
+    const extraTexto = incluiuExtra
+      ? "Sim (+ R$ 23,00 — Músicas dos vídeos do perfil)"
+      : "Não";
+
+    const mensagem = [
+      "Olá! Vim pelo site *brtprodutos* e quero pedir o repertório:",
+      "",
+      `• Quantidade de repertórios: *${quantidade}*`,
+      `• Músicas dos vídeos do perfil: *${extraTexto}*`,
+      ...(incluiuExtra ? ["• Bônus incluso: *+ 600 MegaFunk de bônus*"] : []),
+      `• E-mail: *${emailCliente}*`,
+      `• Valor total: *${formatarMoeda(total)}*`,
+      "",
+      "Pode me passar a chave Pix para pagamento?"
+    ].join("\n");
+
+    return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+  }
+
+  function atualizarCalculo() {
+    if (quantidade < 1) {
+      quantidade = 1;
+    }
+
+    const incluiuExtra = Boolean(checkExtraPerfil.checked);
+    const extraValor = incluiuExtra ? PRECO_EXTRA_PERFIL : 0;
+    const total = (quantidade * PRECO_REPERTORIO) + extraValor;
+    const totalFormatado = formatarMoeda(total);
+
+    spanQtd.textContent = String(quantidade);
+    elTotal.textContent = totalFormatado;
+    elTextoBotao.textContent = `Comprar Repertório — ${totalFormatado}`;
+    atualizarVisualBonus(incluiuExtra);
+
+    // Deixa o botão "-" visualmente mais apagado quando já está em 1
+    if (btnDiminuir) {
+      btnDiminuir.style.opacity = quantidade <= 1 ? "0.45" : "1";
+    }
+
+    return { total, incluiuExtra };
+  }
+
+  function vincularToqueRapido(elemento, acao) {
+    if (!elemento) return;
+    let disparouTouch = false;
+
+    elemento.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      disparouTouch = true;
+      acao();
+      setTimeout(() => {
+        disparouTouch = false;
+      }, 250);
+    }, { passive: false });
+
+    elemento.addEventListener("click", (e) => {
+      if (disparouTouch) return;
+      e.preventDefault();
+      acao();
+    });
+  }
+
+  vincularToqueRapido(btnDiminuir, () => {
+    if (quantidade > 1) {
+      quantidade -= 1;
+      atualizarCalculo();
+    }
+  });
+
+  vincularToqueRapido(btnAumentar, () => {
+    quantidade += 1;
+    atualizarCalculo();
+  });
+
+  checkExtraPerfil.addEventListener("change", atualizarCalculo);
+
+  inputEmail.addEventListener("input", () => {
+    if (emailValido(inputEmail.value)) {
+      limparErroEmail();
+    }
+  });
+
+  vincularToqueRapido(btnComprar, () => {
+    const emailCliente = inputEmail.value.trim();
+
+    if (!emailCliente) {
+      mostrarErroEmail("Preencha seu e-mail completo para continuar com a compra.");
+      inputEmail.focus();
+      return;
+    }
+
+    if (!emailValido(emailCliente)) {
+      mostrarErroEmail("Digite um e-mail completo e válido (ex: seuemail@gmail.com).");
+      inputEmail.focus();
+      return;
+    }
+
+    limparErroEmail();
+    const { total, incluiuExtra } = atualizarCalculo();
+    const urlWhatsApp = montarLinkWhatsApp(total, incluiuExtra, emailCliente);
+    btnComprar.href = urlWhatsApp;
+    window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+  });
+
+  atualizarCalculo();
+});
+
+// ——— 🔚 FIM DO CÓDIGO 🔚 ——— //
