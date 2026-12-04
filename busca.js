@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tipo: "produto",
       categoria: "Adesivo",
       titulo: "Adesivo Brota Tchuca Oficial",
-      detalhe: "A partir de R$ 15,00 (Normal e Holográfico)",
+      detalhe: "A partir de R$ 15,00",
       destaquePreco: true,
       imagem: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/ads-brota-tchuca-oficial.png",
       link: "detalhe-adesivo01.html?modelo=1",
