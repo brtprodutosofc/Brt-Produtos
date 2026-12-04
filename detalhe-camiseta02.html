@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Bloqueia zoom na viewport em dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Detalhe da Camiseta | brtprodutos — Brota Tchuca Oficial</title>
+  <!-- Descrição curta que aparece nas buscas (ex: Google) e nas prévias ao compartilhar o link -->
+  <!-- Favicon (ícone da aba do navegador) -->
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/CAPA%20BROTA%20TCHUCA%202.0%20(1).jpg" />
+  <meta name="description" content="Detalhes da camiseta oficial da Brota Tchuca no brtprodutos. Confira o valor, escolha a quantidade e adicione ao carrinho." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Detalhe da Camiseta | brtprodutos — Brota Tchuca Oficial" />
+  <meta property="og:description" content="Detalhes da camiseta oficial da Brota Tchuca no brtprodutos. Confira o valor, escolha a quantidade e adicione ao carrinho." />
+  <!-- Carrega a fonte padrão Poppins do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- Ícones do Google (Material Symbols Outlined) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <!-- Ícones do Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="detalhe-camiseta02.css" />
+</head>
+<body>
+  <!-- Topo quase preto com logo à esquerda e carrossel à direita -->
+  <header class="topo-site">
+    <a href="index.html" class="link-logo-topo" aria-label="Ir para a página inicial">
+      <img
+        src="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/logo%202-brt.png"
+        alt="Logo Brota Tchuca Oficial"
+        class="logo-topo"
+      />
+    </a>
+
+    <div class="carrossel-topo" aria-live="polite">
+      <p class="frase-topo ativa">Site Oficial ⚡</p>
+      <p class="frase-topo">Compra 100% Segura 🔒</p>
+      <p class="frase-topo">Envio para todo o Brasil 🚚</p>
+      <p class="frase-topo">Descontos Diários 🎉</p>
+    </div>
+  </header>
+
+  <!-- Área principal de detalhes da camiseta -->
+  <main class="conteudo-principal">
+    <section class="secao-detalhe-camiseta" aria-labelledby="nome-camiseta-detalhe">
+      <a href="camiseta.html" class="link-voltar-camisetas" aria-label="Voltar para Camisetas">
+        <span class="material-symbols-outlined icone-voltar" aria-hidden="true">arrow_back</span>
+        <span>Voltar para Camisetas</span>
+      </a>
+
+      <!-- Imagem destaque da camiseta -->
+      <div class="caixa-destaque-camiseta">
+        <img
+          src="https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/model.2.png"
+          alt="Imagem destaque da Camiseta Brota Tchuca Branca"
+          class="imagem-destaque-camiseta"
+        />
+        <div class="placeholder-destaque-camiseta" aria-hidden="true">
+          <span class="material-symbols-outlined">checkroom</span>
+          <span>Imagem Destaque</span>
+        </div>
+      </div>
+
+      <!-- Nome, valor, tamanho, quantidade (mínimo 1), botão adicionar ao carrinho e descrição -->
+      <article class="card-informacoes-camiseta">
+        <div class="topo-nome-camiseta">
+          <h1 id="nome-camiseta-detalhe" class="nome-camiseta-detalhe">Camiseta Brota Tchuca Branca</h1>
+          <span id="tamanho-selecionado-texto" class="tamanho-selecionado-texto">Tamanho: P</span>
+        </div>
+
+        <div class="bloco-valor-camiseta">
+          <span class="rotulo-valor-camiseta">Valor</span>
+          <strong id="valor-total-camiseta" class="valor-total-camiseta" aria-live="polite">R$ 60,90</strong>
+        </div>
+
+        <!-- Seleção de tamanho: P, M, G, GG -->
+        <div class="bloco-tamanho-camiseta">
+          <span class="titulo-tamanho-camiseta">Tamanho</span>
+          <div class="grade-tamanhos-camiseta" role="radiogroup" aria-label="Escolha o tamanho da camiseta">
+            <button type="button" class="btn-tamanho-camiseta ativo" data-tamanho="P" aria-pressed="true">P</button>
+            <button type="button" class="btn-tamanho-camiseta" data-tamanho="M" aria-pressed="false">M</button>
+            <button type="button" class="btn-tamanho-camiseta" data-tamanho="G" aria-pressed="false">G</button>
+            <button type="button" class="btn-tamanho-camiseta" data-tamanho="GG" aria-pressed="false">GG</button>
+          </div>
+        </div>
+
+        <!-- Quantidade: sempre mínimo 1, nunca 0 -->
+        <div class="bloco-quantidade-camiseta">
+          <div class="info-quantidade-camiseta">
+            <span class="titulo-quantidade-camiseta">Quantidade</span>
+            <span class="sub-quantidade-camiseta">Mínimo 1 unidade</span>
+          </div>
+
+          <div class="controle-quantidade-camiseta">
+            <button
+              type="button"
+              id="btn-diminuir-camiseta"
+              class="btn-qtd-camiseta"
+              aria-label="Diminuir quantidade da camiseta"
+            >
+              <span class="material-symbols-outlined icone-qtd-camiseta" aria-hidden="true">remove</span>
+            </button>
+
+            <span id="qtd-camiseta" class="valor-qtd-camiseta" aria-live="polite">1</span>
+
+            <button
+              type="button"
+              id="btn-aumentar-camiseta"
+              class="btn-qtd-camiseta"
+              aria-label="Aumentar quantidade da camiseta"
+            >
+              <span class="material-symbols-outlined icone-qtd-camiseta" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-adicionar-carrinho"
+          class="botao-adicionar-carrinho"
+          aria-label="Adicionar camiseta ao carrinho"
+        >
+          <span class="material-symbols-outlined icone-carrinho-camiseta" aria-hidden="true">add_shopping_cart</span>
+          <span id="texto-botao-carrinho">Adicionar ao carrinho — R$ 60,90</span>
+        </button>
+
+        <!-- Descrição e detalhes da camiseta (editáveis depois) -->
+        <div class="bloco-descricao-camiseta">
+          <h2 class="titulo-descricao-camiseta">Descrição e detalhes</h2>
+          <p class="texto-descricao-camiseta">
+            Camiseta oficial da equipe Brota Tchuca com visual marcante para o dia a dia, som automotivo e encontros.
+          </p>
+          <ul class="lista-detalhes-camiseta">
+            <li class="item-detalhe-camiseta">
+              <span class="material-symbols-outlined icone-detalhe-camiseta" aria-hidden="true">check_circle</span>
+              <span>Estampa exclusiva da equipe Brota Tchuca Oficial.</span>
+            </li>
+            <li class="item-detalhe-camiseta">
+              <span class="material-symbols-outlined icone-detalhe-camiseta" aria-hidden="true">check_circle</span>
+              <span>Composição: 100% algodão fio 30.1 penteado</span>
+            </li>
+            <li class="item-detalhe-camiseta">
+              <span class="material-symbols-outlined icone-detalhe-camiseta" aria-hidden="true">check_circle</span>
+              <span>Link de rastreio.</span>
+            </li>
+            <li class="item-detalhe-camiseta">
+              <span class="material-symbols-outlined icone-detalhe-camiseta" aria-hidden="true">check_circle</span>
+              <span>Alta Durabilidade.</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Pop-up suave de confirmação -->
+  <div id="popup-carrinho-camiseta" class="popup-carrinho-camiseta" role="status" aria-live="polite" aria-hidden="true">
+    <span class="material-symbols-outlined icone-popup-carrinho" aria-hidden="true">check_circle</span>
+    <span id="texto-popup-carrinho" class="texto-popup-carrinho">Seu pedido já foi para o carrinho!</span>
+  </div>
+
+  <!-- Barra de navegação fixa na parte inferior -->
+  <nav class="barra-inferior" aria-label="Menu principal">
+    <a href="index.html" class="item-barra" aria-label="Início">
+      <span class="material-symbols-outlined icone-barra">home</span>
+      <span class="texto-barra">Início</span>
+    </a>
+
+    <a href="busca.html" class="item-barra" aria-label="Busca">
+      <span class="material-symbols-outlined icone-barra">search</span>
+      <span class="texto-barra">Busca</span>
+    </a>
+
+    <a href="carrinho.html" class="item-barra" aria-label="Carrinho">
+      <span class="caixa-icone-barra">
+        <span class="material-symbols-outlined icone-barra">shopping_cart</span>
+        <span class="bolinha-carrinho-aviso" aria-hidden="true" hidden></span>
+      </span>
+      <span class="texto-barra">Carrinho</span>
+    </a>
+
+    <a href="mais.html" class="item-barra ativo" aria-label="Mais">
+      <span class="material-symbols-outlined icone-barra">more_horiz</span>
+      <span class="texto-barra">Mais</span>
+    </a>
+  </nav>
+
+  <script src="detalhe-camiseta02.js"></script>
+</body>
+</html>
