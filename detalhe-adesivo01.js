@@ -118,11 +118,14 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pageshow", atualizarBolinhaCarrinho);
 });
 
-// Tamanho (pequeno/grande), laminação (sem/com), quantidade mínima 1, cálculo do valor e botão de adicionar ao carrinho
+// Estilo (normal/holografico), tamanho (pequeno/grande), laminação (sem/com), quantidade mínima 1, cálculo do valor e botão de adicionar ao carrinho
 document.addEventListener("DOMContentLoaded", () => {
   const CHAVE_CARRINHO = "brt_carrinho_itens";
+  const botoesEstilo = document.querySelectorAll("[data-estilo]");
   const botoesTamanho = document.querySelectorAll("[data-tamanho]");
   const botoesLaminacao = document.querySelectorAll("[data-laminacao]");
+  const tituloAdesivo = document.getElementById("nome-adesivo-detalhe");
+  const badgeDestaque = document.getElementById("badge-destaque-adesivo");
   const resumoVariacao = document.getElementById("resumo-variacao-adesivo");
   const precoOpcaoSem = document.getElementById("preco-opcao-sem");
   const precoOpcaoCom = document.getElementById("preco-opcao-com");
@@ -134,27 +137,55 @@ document.addEventListener("DOMContentLoaded", () => {
   const elTextoBotao = document.getElementById("texto-botao-carrinho-adesivo");
   const btnAdicionarCarrinho = document.getElementById("btn-adicionar-carrinho-adesivo");
   const cardInformacoes = document.querySelector(".card-informacoes-adesivo");
+  const caixaDestaque = document.querySelector(".caixa-destaque-adesivo");
   const imgDestaque = document.querySelector(".imagem-destaque-adesivo");
 
   if (!btnDiminuir || !btnAumentar || !spanQtd || !elTotal || !elTextoBotao || !btnAdicionarCarrinho) return;
 
+  const IMAGENS_ESTILO = {
+    normal: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/ads-brota-tchuca-oficial.png",
+    holografico: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/ads-brota-tchuca-holografico.png"
+  };
+
   const TABELA_PRECOS = {
-    pequeno: {
-      medida: "18x7 cm",
-      sem: 15.00,
-      com: 20.00
+    normal: {
+      nomeProduto: "Adesivo Brota Tchuca Oficial",
+      rotuloEstilo: "Normal",
+      badge: "ADESIVO OFICIAL",
+      pequeno: {
+        medida: "18x7 cm",
+        sem: 15.00,
+        com: 20.00
+      },
+      grande: {
+        medida: "70x30 cm",
+        sem: 50.00,
+        com: 60.00
+      }
     },
-    grande: {
-      medida: "70x30 cm",
-      sem: 50.00,
-      com: 60.00
+    holografico: {
+      nomeProduto: "Adesivo Brota Tchuca Holográfico",
+      rotuloEstilo: "Holográfico",
+      badge: "HOLOGRÁFICO",
+      pequeno: {
+        medida: "18x7 cm",
+        sem: 25.00,
+        com: 30.00
+      },
+      grande: {
+        medida: "70x30 cm",
+        sem: 70.00,
+        com: 80.00
+      }
     }
   };
 
+  let estiloAtual = "normal";
   let tamanhoAtual = "pequeno";
   let laminacaoAtual = "sem";
   let quantidade = 1;
   let estaCarregando = false;
+  let timerImagem = null;
 
   function formatarMoeda(valor) {
     return valor.toLocaleString("pt-BR", {
@@ -163,25 +194,66 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function obterDadosVariacao(tam, lam) {
-    const configTamanho = TABELA_PRECOS[tam] || TABELA_PRECOS.pequeno;
+  function atualizarImagemEstilo(novoEstilo) {
+    const destinoSrc = IMAGENS_ESTILO[novoEstilo] || IMAGENS_ESTILO.normal;
+    const ehHolografico = novoEstilo === "holografico";
+
+    if (caixaDestaque) {
+      caixaDestaque.classList.toggle("modo-holografico", ehHolografico);
+    }
+
+    if (badgeDestaque) {
+      const configEstilo = TABELA_PRECOS[novoEstilo] || TABELA_PRECOS.normal;
+      badgeDestaque.textContent = configEstilo.badge;
+    }
+
+    if (!imgDestaque || imgDestaque.getAttribute("src") === destinoSrc) return;
+
+    clearTimeout(timerImagem);
+    imgDestaque.classList.add("trocando-imagem");
+
+    timerImagem = setTimeout(() => {
+      imgDestaque.alt = ehHolografico
+        ? "Imagem destaque do Adesivo Brota Tchuca Holográfico"
+        : "Imagem destaque do Adesivo Brota Tchuca";
+      imgDestaque.setAttribute("src", destinoSrc);
+
+      const concluirTransicao = () => {
+        imgDestaque.classList.remove("trocando-imagem");
+      };
+
+      if (imgDestaque.complete) {
+        requestAnimationFrame(concluirTransicao);
+      } else {
+        imgDestaque.addEventListener("load", concluirTransicao, { once: true });
+        imgDestaque.addEventListener("error", concluirTransicao, { once: true });
+      }
+    }, 180);
+  }
+
+  function obterDadosVariacao(est, tam, lam) {
+    const configEstilo = TABELA_PRECOS[est] || TABELA_PRECOS.normal;
+    const configTamanho = configEstilo[tam] || configEstilo.pequeno;
     const precoUnitario = configTamanho[lam] ?? configTamanho.sem;
     const textoLaminacao = lam === "com" ? "Com laminação" : "Sem laminação";
     return {
+      nomeProduto: configEstilo.nomeProduto,
+      rotuloEstilo: configEstilo.rotuloEstilo,
       medida: configTamanho.medida,
       precoUnitario: precoUnitario,
-      textoLaminacao: textoLaminacao
+      textoLaminacao: textoLaminacao,
+      imagem: IMAGENS_ESTILO[est] || IMAGENS_ESTILO.normal
     };
   }
 
-  function salvarAdesivoNoCarrinho(tamEscolhido, lamEscolhida, qtdEscolhida) {
+  function salvarAdesivoNoCarrinho(estEscolhido, tamEscolhido, lamEscolhida, qtdEscolhida) {
     try {
       const bruto = localStorage.getItem(CHAVE_CARRINHO);
       const listaAtual = bruto ? JSON.parse(bruto) : [];
       const itens = Array.isArray(listaAtual) ? listaAtual.slice() : [];
 
-      const variacaoInfo = obterDadosVariacao(tamEscolhido, lamEscolhida);
-      const idItem = `adesivo-01-${tamEscolhido}-${lamEscolhida}`;
+      const variacaoInfo = obterDadosVariacao(estEscolhido, tamEscolhido, lamEscolhida);
+      const idItem = `adesivo-01-${estEscolhido}-${tamEscolhido}-${lamEscolhida}`;
       const qtdNova = Math.max(1, Number(qtdEscolhida || 1));
       const indiceExistente = itens.findIndex((item) => item && item.id === idItem);
 
@@ -193,12 +265,12 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         itens.push({
           id: idItem,
-          nome: "Adesivo Brota Tchuca Oficial",
-          variacao: `${variacaoInfo.medida} • ${variacaoInfo.textoLaminacao}`,
+          nome: variacaoInfo.nomeProduto,
+          variacao: `${variacaoInfo.rotuloEstilo} • ${variacaoInfo.medida} • ${variacaoInfo.textoLaminacao}`,
           quantidade: qtdNova,
           precoUnitario: variacaoInfo.precoUnitario,
           subtotal: Number((qtdNova * variacaoInfo.precoUnitario).toFixed(2)),
-          imagem: imgDestaque && imgDestaque.src ? imgDestaque.src : ""
+          imagem: variacaoInfo.imagem
         });
       }
 
@@ -212,11 +284,18 @@ document.addEventListener("DOMContentLoaded", () => {
       quantidade = 1;
     }
 
-    const configTamanho = TABELA_PRECOS[tamanhoAtual] || TABELA_PRECOS.pequeno;
-    const variacaoInfo = obterDadosVariacao(tamanhoAtual, laminacaoAtual);
+    const configEstilo = TABELA_PRECOS[estiloAtual] || TABELA_PRECOS.normal;
+    const configTamanho = configEstilo[tamanhoAtual] || configEstilo.pequeno;
+    const variacaoInfo = obterDadosVariacao(estiloAtual, tamanhoAtual, laminacaoAtual);
     const total = quantidade * variacaoInfo.precoUnitario;
     const totalFormatado = formatarMoeda(total);
     const unitarioFormatado = formatarMoeda(variacaoInfo.precoUnitario);
+
+    botoesEstilo.forEach((btn) => {
+      const ativo = btn.dataset.estilo === estiloAtual;
+      btn.classList.toggle("ativo", ativo);
+      btn.setAttribute("aria-pressed", String(ativo));
+    });
 
     botoesTamanho.forEach((btn) => {
       const ativo = btn.dataset.tamanho === tamanhoAtual;
@@ -230,6 +309,10 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-pressed", String(ativo));
     });
 
+    if (tituloAdesivo) {
+      tituloAdesivo.textContent = variacaoInfo.nomeProduto;
+    }
+
     if (precoOpcaoSem) {
       precoOpcaoSem.textContent = formatarMoeda(configTamanho.sem);
     }
@@ -239,7 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (resumoVariacao) {
-      resumoVariacao.textContent = `${variacaoInfo.medida} • ${variacaoInfo.textoLaminacao}`;
+      resumoVariacao.textContent = `${variacaoInfo.rotuloEstilo} • ${variacaoInfo.medida} • ${variacaoInfo.textoLaminacao}`;
     }
 
     if (elValorUnitario) {
@@ -251,6 +334,8 @@ document.addEventListener("DOMContentLoaded", () => {
     elTextoBotao.textContent = `Adicionar ao carrinho — ${totalFormatado}`;
 
     btnDiminuir.style.opacity = quantidade <= 1 ? "0.45" : "1";
+
+    atualizarImagemEstilo(estiloAtual);
   }
 
   function vincularToqueRapido(elemento, acao) {
@@ -274,6 +359,14 @@ document.addEventListener("DOMContentLoaded", () => {
       acao();
     });
   }
+
+  botoesEstilo.forEach((btn) => {
+    vincularToqueRapido(btn, () => {
+      if (estaCarregando) return;
+      estiloAtual = btn.dataset.estilo || "normal";
+      atualizarCalculo();
+    });
+  });
 
   botoesTamanho.forEach((btn) => {
     vincularToqueRapido(btn, () => {
@@ -326,11 +419,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3200);
   }
 
-  // Animação de carregando por 4s bloqueando cliques em tamanho/laminação/quantidade, com rolagem livre
+  // Animação de carregando por 4s bloqueando cliques em estilo/tamanho/laminação/quantidade, com rolagem livre
   vincularToqueRapido(btnAdicionarCarrinho, () => {
     if (estaCarregando) return;
     estaCarregando = true;
 
+    const estParaSalvar = estiloAtual;
     const tamParaSalvar = tamanhoAtual;
     const lamParaSalvar = laminacaoAtual;
     const qtdParaSalvar = quantidade;
@@ -348,7 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     clearTimeout(timerCarregamento);
     timerCarregamento = setTimeout(() => {
-      salvarAdesivoNoCarrinho(tamParaSalvar, lamParaSalvar, qtdParaSalvar);
+      salvarAdesivoNoCarrinho(estParaSalvar, tamParaSalvar, lamParaSalvar, qtdParaSalvar);
 
       estaCarregando = false;
       if (cardInformacoes) {
@@ -361,6 +455,7 @@ document.addEventListener("DOMContentLoaded", () => {
         iconeBotao.textContent = "add_shopping_cart";
       }
 
+      estiloAtual = "normal";
       tamanhoAtual = "pequeno";
       laminacaoAtual = "sem";
       quantidade = 1;
