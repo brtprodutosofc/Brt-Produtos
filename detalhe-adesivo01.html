@@ -8,10 +8,10 @@
   <!-- Descrição curta que aparece nas buscas (ex: Google) e nas prévias ao compartilhar o link -->
   <!-- Favicon (ícone da aba do navegador) -->
   <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/CAPA%20BROTA%20TCHUCA%202.0%20(1).jpg" />
-  <meta name="description" content="Detalhes do adesivo oficial da Brota Tchuca no brtprodutos. Escolha o tamanho, laminação e quantidade." />
+  <meta name="description" content="Detalhes do adesivo oficial da Brota Tchuca no brtprodutos. Escolha o modelo, tamanho, laminação e quantidade." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Detalhe do Adesivo | brtprodutos — Brota Tchuca Oficial" />
-  <meta property="og:description" content="Detalhes do adesivo oficial da Brota Tchuca no brtprodutos. Escolha o tamanho, laminação e quantidade." />
+  <meta property="og:description" content="Detalhes do adesivo oficial da Brota Tchuca no brtprodutos. Escolha o modelo, tamanho, laminação e quantidade." />
   <!-- Carrega a fonte padrão Poppins do Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
 
       <!-- Card diferenciado de destaque do adesivo -->
       <div class="caixa-destaque-adesivo">
-        <span class="badge-destaque-adesivo">ADESIVO OFICIAL</span>
+        <span id="badge-destaque-adesivo" class="badge-destaque-adesivo">ADESIVO OFICIAL</span>
         <img
           src="https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/ads-brota-tchuca-oficial.png"
           alt="Imagem destaque do Adesivo Brota Tchuca"
@@ -67,7 +67,7 @@
       <article class="card-informacoes-adesivo">
         <div class="topo-info-adesivo">
           <h1 id="nome-adesivo-detalhe" class="nome-adesivo-detalhe">Adesivo Brota Tchuca Oficial</h1>
-          <span id="resumo-variacao-adesivo" class="resumo-variacao-adesivo">18x7 cm • Sem laminação</span>
+          <span id="resumo-variacao-adesivo" class="resumo-variacao-adesivo">Normal • 18x7 cm • Sem laminação</span>
         </div>
 
         <!-- Valor unitário e total -->
@@ -83,6 +83,32 @@
         <div class="aviso-frete-adesivo" role="status">
           <span class="material-symbols-outlined icone-frete-adesivo" aria-hidden="true">local_shipping</span>
           <span>Contém frete — valor do envio calculado/combinado no pedido.</span>
+        </div>
+
+        <!-- Seleção de estilo / acabamento holográfico -->
+        <div class="bloco-selecao-adesivo">
+          <span class="titulo-bloco-adesivo">Estilo do adesivo</span>
+          <div class="grade-opcoes-adesivo" role="radiogroup" aria-label="Escolha entre adesivo normal ou holográfico">
+            <button
+              type="button"
+              class="btn-opcao-adesivo ativo"
+              data-estilo="normal"
+              aria-pressed="true"
+            >
+              <span class="nome-opcao-adesivo">Adesivo Normal</span>
+              <span class="detalhe-opcao-adesivo">Padrão oficial</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn-opcao-adesivo"
+              data-estilo="holografico"
+              aria-pressed="false"
+            >
+              <span class="nome-opcao-adesivo">Adesivo Holográfico</span>
+              <span class="detalhe-opcao-adesivo">Brilho furta-cor</span>
+            </button>
+          </div>
         </div>
 
         <!-- Seleção de tamanho -->
@@ -187,11 +213,19 @@
           <ul class="lista-detalhes-adesivo">
             <li class="item-detalhe-adesivo">
               <span class="material-symbols-outlined icone-detalhe-adesivo" aria-hidden="true">check_circle</span>
-              <span><strong>18x7 cm (Pequeno):</strong> R$ 15,00 sem laminação e R$ 20,00 com laminação.</span>
+              <span><strong>Normal (18x7 cm):</strong> R$ 15,00 sem laminação e R$ 20,00 com laminação.</span>
             </li>
             <li class="item-detalhe-adesivo">
               <span class="material-symbols-outlined icone-detalhe-adesivo" aria-hidden="true">check_circle</span>
-              <span><strong>70x30 cm (Grande):</strong> R$ 50,00 sem laminação e R$ 60,00 com laminação.</span>
+              <span><strong>Normal (70x30 cm):</strong> R$ 50,00 sem laminação e R$ 60,00 com laminação.</span>
+            </li>
+            <li class="item-detalhe-adesivo">
+              <span class="material-symbols-outlined icone-detalhe-adesivo" aria-hidden="true">check_circle</span>
+              <span><strong>Holográfico (18×7 cm):</strong> R$ 25,00 sem laminação e R$ 30,00 com laminação.</span>
+            </li>
+            <li class="item-detalhe-adesivo">
+              <span class="material-symbols-outlined icone-detalhe-adesivo" aria-hidden="true">check_circle</span>
+              <span><strong>Holográfico (70×30 cm):</strong> R$ 70,00 sem laminação e R$ 80,00 com laminação.</span>
             </li>
             <li class="item-detalhe-adesivo">
               <span class="material-symbols-outlined icone-detalhe-adesivo" aria-hidden="true">check_circle</span>
