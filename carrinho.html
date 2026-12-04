@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Bloqueia zoom na viewport em dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Carrinho | brtprodutos — Brota Tchuca Oficial</title>
+  <!-- Favicon (ícone da aba do navegador) -->
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/CAPA%20BROTA%20TCHUCA%202.0%20(1).jpg" />
+  <meta name="description" content="Confira os itens adicionados no seu carrinho de compras do brtprodutos — Brota Tchuca Oficial." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Carrinho | brtprodutos — Brota Tchuca Oficial" />
+  <meta property="og:description" content="Confira os itens adicionados no seu carrinho de compras do brtprodutos — Brota Tchuca Oficial." />
+  <!-- Carrega a fonte padrão Poppins do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- Ícones do Google (Material Symbols Outlined) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <!-- Ícones do Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="carrinho.css" />
+</head>
+<body>
+  <!-- Topo quase preto com logo à esquerda e carrossel à direita -->
+  <header class="topo-site">
+    <a href="index.html" class="link-logo-topo" aria-label="Ir para a página inicial">
+      <img
+        src="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/logo%202-brt.png"
+        alt="Logo Brota Tchuca Oficial"
+        class="logo-topo"
+      />
+    </a>
+
+    <div class="carrossel-topo" aria-live="polite">
+      <p class="frase-topo ativa">Site Oficial ⚡</p>
+      <p class="frase-topo">Compra 100% Segura 🔒</p>
+      <p class="frase-topo">Envio para todo o Brasil 🚚</p>
+      <p class="frase-topo">Descontos Diários 🎉</p>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal da página Carrinho -->
+  <main class="conteudo-principal">
+    <section class="secao-carrinho" aria-labelledby="titulo-carrinho">
+      <div class="cabecalho-carrinho">
+        <span class="material-symbols-outlined icone-cabecalho-carrinho" aria-hidden="true">shopping_cart</span>
+        <div>
+          <h1 id="titulo-carrinho" class="titulo-carrinho">Seu Carrinho</h1>
+          <p id="subtitulo-carrinho" class="subtitulo-carrinho">0 itens adicionados</p>
+        </div>
+      </div>
+
+      <!-- Lista de produtos salvos no localStorage -->
+      <div id="lista-itens-carrinho" class="lista-itens-carrinho" aria-live="polite"></div>
+
+      <!-- Estado vazio quando não há produtos no carrinho -->
+      <div id="estado-carrinho-vazio" class="estado-carrinho-vazio" hidden>
+        <span class="material-symbols-outlined icone-carrinho-vazio" aria-hidden="true">remove_shopping_cart</span>
+        <strong class="titulo-carrinho-vazio">Seu carrinho está vazio</strong>
+        <p class="texto-carrinho-vazio">
+          Adicione camisetas, adesivos ou repertórios para ver seus produtos aqui.
+        </p>
+        <a href="index.html" class="botao-explorar-loja">
+          <span class="material-symbols-outlined icone-botao" aria-hidden="true">storefront</span>
+          <span>Ir para a loja</span>
+        </a>
+      </div>
+
+      <!-- Resumo e botão para continuar até a página de endereço -->
+      <aside id="resumo-carrinho" class="resumo-carrinho" aria-label="Resumo do pedido" hidden>
+        <div class="linha-resumo">
+          <span class="rotulo-resumo">Quantidade total</span>
+          <span id="quantidade-total-carrinho" class="valor-resumo">0</span>
+        </div>
+
+        <div class="linha-resumo total">
+          <span class="rotulo-resumo">Subtotal</span>
+          <span id="subtotal-carrinho" class="valor-total-carrinho">R$ 0,00</span>
+        </div>
+
+        <div class="acoes-resumo-carrinho">
+          <a href="endereco.html" id="btn-continuar-endereco" class="botao-continuar-endereco">
+            <span>Continuar para Endereço</span>
+            <span class="material-symbols-outlined icone-botao" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <button type="button" id="btn-limpar-carrinho" class="botao-limpar-carrinho">
+            <span class="material-symbols-outlined icone-botao" aria-hidden="true">delete_sweep</span>
+            <span>Limpar carrinho</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Barra de navegação fixa na parte inferior -->
+  <nav class="barra-inferior" aria-label="Menu principal">
+    <a href="index.html" class="item-barra" aria-label="Início">
+      <span class="material-symbols-outlined icone-barra">home</span>
+      <span class="texto-barra">Início</span>
+    </a>
+
+    <a href="busca.html" class="item-barra" aria-label="Busca">
+      <span class="material-symbols-outlined icone-barra">search</span>
+      <span class="texto-barra">Busca</span>
+    </a>
+
+    <a href="carrinho.html" class="item-barra ativo" aria-label="Carrinho">
+      <span class="caixa-icone-barra">
+        <span class="material-symbols-outlined icone-barra">shopping_cart</span>
+        <span class="bolinha-carrinho-aviso" aria-hidden="true" hidden></span>
+      </span>
+      <span class="texto-barra">Carrinho</span>
+    </a>
+
+    <a href="mais.html" class="item-barra" aria-label="Mais">
+      <span class="material-symbols-outlined icone-barra">more_horiz</span>
+      <span class="texto-barra">Mais</span>
+    </a>
+  </nav>
+
+  <script src="carrinho.js"></script>
+</body>
+</html>
