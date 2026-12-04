@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Bloqueia zoom na viewport em dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Endereço | brtprodutos — Brota Tchuca Oficial</title>
+  <!-- Descrição curta que aparece nas buscas (ex: Google) e nas prévias ao compartilhar o link -->
+  <!-- Favicon (ícone da aba do navegador) -->
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/CAPA%20BROTA%20TCHUCA%202.0%20(1).jpg" />
+  <meta name="description" content="Informe seu endereço de entrega para finalizar seu pedido oficial da Brota Tchuca no brtprodutos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Endereço | brtprodutos — Brota Tchuca Oficial" />
+  <meta property="og:description" content="Informe seu endereço de entrega para finalizar seu pedido oficial da Brota Tchuca no brtprodutos." />
+  <!-- Carrega a fonte padrão Poppins do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- Ícones do Google (Material Symbols Outlined) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <!-- Ícones do Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="endereco.css" />
+</head>
+<body>
+  <!-- Topo quase preto com logo à esquerda e carrossel à direita -->
+  <header class="topo-site">
+    <a href="index.html" class="link-logo-topo" aria-label="Ir para a página inicial">
+      <img
+        src="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/logo%202-brt.png"
+        alt="Logo Brota Tchuca Oficial"
+        class="logo-topo"
+      />
+    </a>
+
+    <div class="carrossel-topo" aria-live="polite">
+      <p class="frase-topo ativa">Site Oficial ⚡</p>
+      <p class="frase-topo">Compra 100% Segura 🔒</p>
+      <p class="frase-topo">Envio para todo o Brasil 🚚</p>
+      <p class="frase-topo">Descontos Diários 🎉</p>
+    </div>
+  </header>
+
+  <!-- Área principal da página de endereço (sem barra inferior fixa) -->
+  <main class="conteudo-principal">
+    <section class="secao-endereco" aria-label="Fluxo de endereço e pagamento via Pix">
+      <a href="carrinho.html" class="link-voltar-carrinho" aria-label="Voltar para o carrinho">
+        <span class="material-symbols-outlined icone-voltar" aria-hidden="true">arrow_back</span>
+        <span>Voltar para o carrinho</span>
+      </a>
+
+      <!-- Barra de caminho / etapas -->
+      <div class="barra-caminho-etapas" aria-label="Progresso da entrega e pagamento">
+        <div class="etapa-caminho ativa" data-step-indicator="1">
+          <span class="bolinha-etapa">1</span>
+          <span class="rotulo-etapa">Endereço</span>
+        </div>
+
+        <span class="linha-caminho" aria-hidden="true"></span>
+
+        <div class="etapa-caminho" data-step-indicator="2">
+          <span class="bolinha-etapa">2</span>
+          <span class="rotulo-etapa">Resumo</span>
+        </div>
+
+        <span class="linha-caminho" aria-hidden="true"></span>
+
+        <div class="etapa-caminho" data-step-indicator="3">
+          <span class="bolinha-etapa">3</span>
+          <span class="rotulo-etapa">Pix</span>
+        </div>
+      </div>
+
+      <!-- Etapa 1: Formulário de endereço de entrega -->
+      <form id="form-endereco-entrega" class="card-etapa-endereco" novalidate>
+        <div class="topo-card-endereco">
+          <span class="selo-etapa-endereco">ETAPA 1 DE 3</span>
+          <h2 class="titulo-card-endereco">Endereço de entrega</h2>
+          <p class="subtitulo-card-endereco">
+            Preencha os dados onde seu pedido será enviado. Apenas o complemento é opcional.
+          </p>
+        </div>
+
+        <!-- CEP -->
+        <div class="grupo-campo-endereco">
+          <label for="cep-entrega" class="label-campo-endereco">
+            CEP <span class="marcador-obrigatorio">*obrigatório</span>
+          </label>
+          <input
+            type="text"
+            id="cep-entrega"
+            name="cep"
+            class="input-campo-endereco"
+            placeholder="00000-000"
+            inputmode="numeric"
+            maxlength="9"
+            autocomplete="postal-code"
+            required
+          />
+          <span class="mensagem-erro-campo" id="erro-cep" aria-live="polite"></span>
+        </div>
+
+        <!-- Rua / Logradouro + Número lado a lado -->
+        <div class="linha-campos-endereco linha-rua-numero">
+          <div class="grupo-campo-endereco campo-rua">
+            <label for="rua-entrega" class="label-campo-endereco">
+              Rua / Logradouro <span class="marcador-obrigatorio">*obrigatório</span>
+            </label>
+            <input
+              type="text"
+              id="rua-entrega"
+              name="rua"
+              class="input-campo-endereco"
+              placeholder="Nome da rua ou avenida"
+              autocomplete="street-address"
+              required
+            />
+            <span class="mensagem-erro-campo" id="erro-rua" aria-live="polite"></span>
+          </div>
+
+          <div class="grupo-campo-endereco campo-numero">
+            <label for="numero-entrega" class="label-campo-endereco">
+              Número <span class="marcador-obrigatorio">*obrigatório</span>
+            </label>
+            <input
+              type="text"
+              id="numero-entrega"
+              name="numero"
+              class="input-campo-endereco"
+              placeholder="Nº"
+              inputmode="numeric"
+              required
+            />
+            <span class="mensagem-erro-campo" id="erro-numero" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Bairro -->
+        <div class="grupo-campo-endereco">
+          <label for="bairro-entrega" class="label-campo-endereco">
+            Bairro <span class="marcador-obrigatorio">*obrigatório</span>
+          </label>
+          <input
+            type="text"
+            id="bairro-entrega"
+            name="bairro"
+            class="input-campo-endereco"
+            placeholder="Seu bairro"
+            required
+          />
+          <span class="mensagem-erro-campo" id="erro-bairro" aria-live="polite"></span>
+        </div>
+
+        <!-- Complemento (opcional) -->
+        <div class="grupo-campo-endereco">
+          <label for="complemento-entrega" class="label-campo-endereco">
+            Complemento <span class="marcador-opcional">(opcional)</span>
+          </label>
+          <input
+            type="text"
+            id="complemento-entrega"
+            name="complemento"
+            class="input-campo-endereco"
+            placeholder="Casa, apartamento, bloco, referência..."
+          />
+        </div>
+
+        <!-- Cidade + Estado -->
+        <div class="linha-campos-endereco linha-cidade-estado">
+          <div class="grupo-campo-endereco campo-cidade">
+            <label for="cidade-entrega" class="label-campo-endereco">
+              Cidade <span class="marcador-obrigatorio">*obrigatório</span>
+            </label>
+            <input
+              type="text"
+              id="cidade-entrega"
+              name="cidade"
+              class="input-campo-endereco"
+              placeholder="Sua cidade"
+              autocomplete="address-level2"
+              required
+            />
+            <span class="mensagem-erro-campo" id="erro-cidade" aria-live="polite"></span>
+          </div>
+
+          <div class="grupo-campo-endereco campo-estado">
+            <label for="estado-entrega" class="label-campo-endereco">
+              Estado <span class="marcador-obrigatorio">*obrigatório</span>
+            </label>
+            <select
+              id="estado-entrega"
+              name="estado"
+              class="input-campo-endereco select-campo-endereco"
+              autocomplete="address-level1"
+              required
+            >
+              <option value="">UF</option>
+              <option value="AC">AC</option>
+              <option value="AL">AL</option>
+              <option value="AP">AP</option>
+              <option value="AM">AM</option>
+              <option value="BA">BA</option>
+              <option value="CE">CE</option>
+              <option value="DF">DF</option>
+              <option value="ES">ES</option>
+              <option value="GO">GO</option>
+              <option value="MA">MA</option>
+              <option value="MT">MT</option>
+              <option value="MS">MS</option>
+              <option value="MG">MG</option>
+              <option value="PA">PA</option>
+              <option value="PB">PB</option>
+              <option value="PR">PR</option>
+              <option value="PE">PE</option>
+              <option value="PI">PI</option>
+              <option value="RJ">RJ</option>
+              <option value="RN">RN</option>
+              <option value="RS">RS</option>
+              <option value="RO">RO</option>
+              <option value="RR">RR</option>
+              <option value="SC">SC</option>
+              <option value="SP">SP</option>
+              <option value="SE">SE</option>
+              <option value="TO">TO</option>
+            </select>
+            <span class="mensagem-erro-campo" id="erro-estado" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Telefone / WhatsApp -->
+        <div class="grupo-campo-endereco">
+          <label for="telefone-entrega" class="label-campo-endereco">
+            Telefone / WhatsApp <span class="marcador-obrigatorio">*obrigatório</span>
+          </label>
+          <input
+            type="tel"
+            id="telefone-entrega"
+            name="telefone"
+            class="input-campo-endereco"
+            placeholder="(00) 00000-0000"
+            inputmode="tel"
+            maxlength="15"
+            autocomplete="tel"
+            required
+          />
+          <span class="mensagem-erro-campo" id="erro-telefone" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" id="btn-prosseguir-endereco" class="botao-prosseguir-etapa">
+          <span>Prosseguir para a próxima seção</span>
+          <span class="material-symbols-outlined icone-prosseguir" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- Etapa 2: Resumo do endereço e confirmação do pagamento via Pix -->
+      <div id="proxima-secao-endereco" class="card-proxima-secao" hidden>
+        <div class="topo-card-endereco">
+          <span class="selo-etapa-endereco">ETAPA 2 DE 3</span>
+          <h2 class="titulo-card-endereco">Resumo e pagamento via Pix</h2>
+          <p class="subtitulo-card-endereco">
+            Confira seu endereço. O pagamento deste pedido é feito exclusivamente via Pix.
+          </p>
+        </div>
+
+        <p id="resumo-endereco-salvo" class="texto-resumo-endereco"></p>
+
+        <div class="caixa-pix-fixo" role="status">
+          <span class="material-symbols-outlined icone-pix-fixo" aria-hidden="true">qr_code_2</span>
+          <div>
+            <strong class="titulo-pix-fixo">Pagamento via Pix</strong>
+            <p class="desc-pix-fixo">Pagamento realizado somente por Pix.</p>
+          </div>
+        </div>
+
+        <div class="acoes-etapa-endereco">
+          <button type="button" id="btn-voltar-formulario-endereco" class="botao-editar-endereco">
+            <span class="material-symbols-outlined icone-voltar" aria-hidden="true">edit</span>
+            <span>Editar endereço</span>
+          </button>
+
+          <button type="button" id="btn-ir-para-pagamento" class="botao-prosseguir-etapa">
+            <span>Ir para pagamento</span>
+            <span class="material-symbols-outlined icone-prosseguir" aria-hidden="true">qr_code_2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Etapa 3: Pedido, quantidades, valor total e envio direto para o WhatsApp 98988755520 -->
+      <div id="secao-pagamento-whatsapp" class="card-proxima-secao" hidden>
+        <div class="topo-card-endereco">
+          <span class="selo-etapa-endereco">ETAPA 3 DE 3 • PAGAMENTO PIX</span>
+          <h2 class="titulo-card-endereco">Detalhes do pedido e Pix</h2>
+          <p class="subtitulo-card-endereco">
+            Confira os itens pedidos, as quantidades e o valor total antes de enviar pelo WhatsApp.
+          </p>
+        </div>
+
+        <div class="bloco-pedido-resumo">
+          <div id="lista-pedido-pagamento" class="lista-pedido-pagamento"></div>
+
+          <div class="linha-info-pagamento">
+            <span>Forma de pagamento</span>
+            <strong id="forma-pagamento-selecionada">Pix</strong>
+          </div>
+
+          <div class="linha-total-pagamento">
+            <span>Valor total</span>
+            <strong id="valor-total-pagamento" class="valor-total-destaque">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <p id="resumo-entrega-pagamento" class="texto-resumo-endereco"></p>
+
+        <div class="acoes-etapa-endereco">
+          <button type="button" id="btn-voltar-resumo-pagamento" class="botao-editar-endereco">
+            <span class="material-symbols-outlined icone-voltar" aria-hidden="true">arrow_back</span>
+            <span>Voltar</span>
+          </button>
+
+          <a
+            href="https://wa.me/5598988755520"
+            id="btn-enviar-whatsapp-pedido"
+            class="botao-whatsapp-pedido"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Enviar pedido no WhatsApp 98988755520"
+          >
+            <i class="bi bi-whatsapp icone-whatsapp" aria-hidden="true"></i>
+            <span>Enviar pedido no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="endereco.js"></script>
+</body>
+</html>
