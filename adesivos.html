@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Bloqueia zoom na viewport em dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Adesivos | brtprodutos — Brota Tchuca Oficial</title>
+  <!-- Descrição curta que aparece nas buscas (ex: Google) e nas prévias ao compartilhar o link -->
+  <!-- Favicon (ícone da aba do navegador) -->
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/CAPA%20BROTA%20TCHUCA%202.0%20(1).jpg" />
+  <meta name="description" content="Site Oficial da Brota Tchuca. Confira nossos adesivos exclusivos e produtos da Brota Tchuca Oficial." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Adesivos | brtprodutos — Brota Tchuca Oficial" />
+  <meta property="og:description" content="Site Oficial da Brota Tchuca. Confira nossos adesivos exclusivos e produtos da Brota Tchuca Oficial." />
+  <!-- Carrega a fonte padrão Poppins do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- Ícones do Google (Material Symbols Outlined) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <!-- Ícones do Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="adesivos.css" />
+</head>
+<body>
+  <!-- Topo quase preto com logo à esquerda e carrossel à direita -->
+  <header class="topo-site">
+    <a href="index.html" class="link-logo-topo" aria-label="Ir para a página inicial">
+      <img
+        src="https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/logo%202-brt.png"
+        alt="Logo Brota Tchuca Oficial"
+        class="logo-topo"
+      />
+    </a>
+
+    <div class="carrossel-topo" aria-live="polite">
+      <p class="frase-topo ativa">Site Oficial ⚡</p>
+      <p class="frase-topo">Compra 100% Segura 🔒</p>
+      <p class="frase-topo">Envio para todo o Brasil 🚚</p>
+      <p class="frase-topo">Descontos Diários 🎉</p>
+    </div>
+  </header>
+
+  <!-- Área principal da seção de Adesivos -->
+  <main class="conteudo-principal">
+    <section class="secao-adesivos" aria-labelledby="titulo-adesivos">
+      <div class="cabecalho-adesivos">
+        <span class="material-symbols-outlined icone-adesivos" aria-hidden="true">sticker</span>
+        <div>
+          <h1 id="titulo-adesivos" class="titulo-adesivos">Adesivos Oficiais</h1>
+          <p class="subtitulo-adesivos">Adesivo exclusivo da Brota Tchuca para som, carro ou objetos pequenos.</p>
+        </div>
+      </div>
+
+      <!-- Card diferenciado do adesivo -->
+      <article class="card-adesivo-destaque">
+        <div class="caixa-imagem-adesivo">
+          <span class="tag-adesivo">EDIÇÃO OFICIAL</span>
+          <img
+            src="https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/ads-brota-tchuca-oficial.png"
+            alt="Adesivo Brota Tchuca Oficial"
+            class="imagem-adesivo"
+          />
+          <div class="placeholder-imagem-adesivo" aria-hidden="true">
+            <span class="material-symbols-outlined">sticker</span>
+            <span>Imagem do Adesivo</span>
+          </div>
+        </div>
+
+        <div class="info-adesivo">
+          <h2 class="nome-adesivo">Adesivo Brota Tchuca Oficial</h2>
+          <p class="valor-adesivo">R$ 15,00</p>
+
+          <a
+            href="detalhe-adesivo01.html?modelo=1"
+            class="botao-ver-mais-adesivo"
+            aria-label="Ver mais detalhes do Adesivo Brota Tchuca Oficial"
+          >
+            <span>Ver mais</span>
+            <span class="material-symbols-outlined icone-ver-mais-adesivo" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Barra de navegação fixa na parte inferior -->
+  <nav class="barra-inferior" aria-label="Menu principal">
+    <a href="index.html" class="item-barra" aria-label="Início">
+      <span class="material-symbols-outlined icone-barra">home</span>
+      <span class="texto-barra">Início</span>
+    </a>
+
+    <a href="busca.html" class="item-barra" aria-label="Busca">
+      <span class="material-symbols-outlined icone-barra">search</span>
+      <span class="texto-barra">Busca</span>
+    </a>
+
+    <a href="carrinho.html" class="item-barra" aria-label="Carrinho">
+      <span class="caixa-icone-barra">
+        <span class="material-symbols-outlined icone-barra">shopping_cart</span>
+        <span class="bolinha-carrinho-aviso" aria-hidden="true" hidden></span>
+      </span>
+      <span class="texto-barra">Carrinho</span>
+    </a>
+
+    <a href="mais.html" class="item-barra ativo" aria-label="Mais">
+      <span class="material-symbols-outlined icone-barra">more_horiz</span>
+      <span class="texto-barra">Mais</span>
+    </a>
+  </nav>
+
+  <script src="adesivos.js"></script>
+</body>
+</html>
