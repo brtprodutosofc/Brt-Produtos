@@ -88,6 +88,36 @@ document.addEventListener("DOMContentLoaded", () => {
   }, tempoTroca);
 });
 
+// Sincroniza a bolinha vermelha do carrinho conforme os produtos salvos no localStorage
+document.addEventListener("DOMContentLoaded", () => {
+  const CHAVE_CARRINHO = "brt_carrinho_itens";
+  const bolinhas = document.querySelectorAll(".bolinha-carrinho-aviso");
+
+  function lerItensSalvos() {
+    try {
+      const bruto = localStorage.getItem(CHAVE_CARRINHO);
+      const dados = bruto ? JSON.parse(bruto) : [];
+      return Array.isArray(dados) ? dados : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function atualizarBolinhaCarrinho() {
+    const itens = lerItensSalvos();
+    const temProduto = itens.some((item) => Number(item && item.quantidade ? item.quantidade : 0) > 0);
+
+    bolinhas.forEach((bolinha) => {
+      bolinha.hidden = !temProduto;
+    });
+  }
+
+  atualizarBolinhaCarrinho();
+  window.addEventListener("brt:carrinho-atualizado", atualizarBolinhaCarrinho);
+  window.addEventListener("storage", atualizarBolinhaCarrinho);
+  window.addEventListener("pageshow", atualizarBolinhaCarrinho);
+});
+
 // Faixa de parceiros em loop contínuo e perfeito
 document.addEventListener("DOMContentLoaded", () => {
   const faixa = document.querySelector(".faixa-parceiros");
