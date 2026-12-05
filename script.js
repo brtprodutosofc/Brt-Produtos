@@ -118,6 +118,73 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pageshow", atualizarBolinhaCarrinho);
 });
 
+// Animação dos contadores (+5 Anos, +15 Milhões): sobe rápido no início e desacelera suavemente no final
+document.addEventListener("DOMContentLoaded", () => {
+  const contadores = document.querySelectorAll(".numero-estatistica[data-alvo]");
+  if (!contadores.length) return;
+
+  function formatarContador(valor, prefixo, sufixo) {
+    const numero = Math.round(valor).toLocaleString("pt-BR");
+    return `${prefixo}${numero}${sufixo}`;
+  }
+
+  function iniciarContagem(el) {
+    if (el.dataset.animado === "true") return;
+    el.dataset.animado = "true";
+
+    const alvo = Number(el.dataset.alvo);
+    if (!Number.isFinite(alvo)) return;
+
+    const prefixo = el.dataset.prefixo || "";
+    const sufixo = el.dataset.sufixo || "";
+    const duracao = Number(el.dataset.duracao) || 3400; // 3.4s para ficar bem visível
+    const atrasoInicial = 350;
+
+    el.textContent = formatarContador(0, prefixo, sufixo);
+
+    setTimeout(() => {
+      const inicio = performance.now();
+
+      function atualizarQuadro(agora) {
+        const decorrido = agora - inicio;
+        const progresso = Math.min(decorrido / duracao, 1);
+
+        // Curva ease-out cúbica: dispara rápido no começo e freia devagarinho no final
+        const easeOut = 1 - Math.pow(1 - progresso, 3);
+        const valorAtual = alvo * easeOut;
+
+        el.textContent = formatarContador(valorAtual, prefixo, sufixo);
+
+        if (progresso < 1) {
+          requestAnimationFrame(atualizarQuadro);
+        } else {
+          el.textContent = formatarContador(alvo, prefixo, sufixo);
+        }
+      }
+
+      requestAnimationFrame(atualizarQuadro);
+    }, atrasoInicial);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            iniciarContagem(entrada.target);
+            observador.unobserve(entrada.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    contadores.forEach((el) => observador.observe(el));
+  } else {
+    contadores.forEach((el) => iniciarContagem(el));
+  }
+});
+
 // Faixa de parceiros em loop contínuo e perfeito
 document.addEventListener("DOMContentLoaded", () => {
   const faixa = document.querySelector(".faixa-parceiros");
