@@ -130,6 +130,17 @@ svg {
   flex-direction: column;
 }
 
+.conteudo-principal-mais {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo-principal-mais[hidden] {
+  display: none;
+}
+
 /* Bloco diferenciado do Grupo Oficial (sem borda vermelha lateral) */
 .secao-grupo-oficial {
   width: 100%;
@@ -352,6 +363,476 @@ svg {
 }
 
 .icone-acao-rede {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Botão largo diferenciado de Histórico de Compras — vira só contorno ao passar o mouse */
+.secao-historico-cta {
+  width: 100%;
+  margin-top: 1.15rem;
+}
+
+.botao-historico-contorno {
+  width: 100%;
+  padding: 0.85rem 1.0rem;
+  border-radius: 0.95rem;
+  background-color: #161618;
+  border: 0.125rem solid #161618;
+  box-shadow: 0 0.4rem 1.0rem rgba(22, 22, 24, 0.16);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.24s ease,
+    transform 0.16s ease;
+}
+
+.botao-historico-contorno:hover,
+.botao-historico-contorno:focus-visible,
+.botao-historico-contorno:active {
+  background-color: transparent;
+  border-color: #B11F1F;
+  color: #161618;
+  box-shadow: none;
+}
+
+.botao-historico-contorno:active {
+  transform: scale(0.98);
+}
+
+.icone-historico-cta {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.7rem;
+  background-color: rgba(46, 204, 113, 0.16);
+  color: #2ECC71;
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.botao-historico-contorno:hover .icone-historico-cta,
+.botao-historico-contorno:focus-visible .icone-historico-cta,
+.botao-historico-contorno:active .icone-historico-cta {
+  background-color: rgba(177, 31, 31, 0.1);
+  color: #B11F1F;
+}
+
+.textos-historico-cta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.titulo-historico-cta {
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.subtitulo-historico-cta {
+  font-size: 0.67rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #c4c4ce;
+  transition: color 0.24s ease;
+}
+
+.botao-historico-contorno:hover .subtitulo-historico-cta,
+.botao-historico-contorno:focus-visible .subtitulo-historico-cta,
+.botao-historico-contorno:active .subtitulo-historico-cta {
+  color: #52525b;
+}
+
+.badge-qtd-historico {
+  min-width: 1.45rem;
+  height: 1.45rem;
+  padding: 0 0.4rem;
+  border-radius: 999rem;
+  background-color: #2ECC71;
+  color: #161618;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.badge-qtd-historico[hidden] {
+  display: none;
+}
+
+.botao-historico-contorno:hover .badge-qtd-historico,
+.botao-historico-contorno:focus-visible .badge-qtd-historico,
+.botao-historico-contorno:active .badge-qtd-historico {
+  background-color: #B11F1F;
+  color: #ffffff;
+}
+
+.seta-historico-cta {
+  font-size: 1.15rem;
+  color: #2ECC71;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, color 0.24s ease;
+}
+
+.botao-historico-contorno:hover .seta-historico-cta,
+.botao-historico-contorno:focus-visible .seta-historico-cta,
+.botao-historico-contorno:active .seta-historico-cta {
+  color: #B11F1F;
+  transform: translateX(0.18rem);
+}
+
+/* Tela de Histórico de Compras dentro de mais.html */
+.secao-historico-compras {
+  width: 100%;
+  padding-bottom: 5.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.secao-historico-compras[hidden] {
+  display: none;
+}
+
+.topo-historico-compras {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.botao-voltar-mais {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.65rem;
+  border: 0.0625rem solid rgba(22, 22, 24, 0.1);
+  background-color: #ffffff;
+  color: #161618;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 0.2rem 0.6rem rgba(22, 22, 24, 0.05);
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-voltar-mais:active {
+  transform: scale(0.96);
+  color: #B11F1F;
+  border-color: #B11F1F;
+}
+
+.icone-voltar-mais {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.botao-limpar-historico {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.45rem 0.72rem;
+  border-radius: 0.65rem;
+  border: 0.0625rem solid rgba(177, 31, 31, 0.35);
+  background-color: rgba(177, 31, 31, 0.09);
+  color: #B11F1F;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.botao-limpar-historico[hidden] {
+  display: none;
+}
+
+.botao-limpar-historico:active {
+  transform: scale(0.96);
+  background-color: rgba(177, 31, 31, 0.18);
+}
+
+.icone-limpar-historico {
+  font-size: 1.0rem;
+  line-height: 1;
+}
+
+.banner-historico {
+  background-color: #161618;
+  border-radius: 1.05rem;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.08);
+  border-top: 0.22rem solid #B11F1F;
+  box-shadow: 0 0.45rem 1.15rem rgba(22, 22, 24, 0.18);
+  padding: 1.0rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.caixa-icone-historico-banner {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 0.8rem;
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #2ECC71;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.caixa-icone-historico-banner .material-symbols-outlined {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.selo-historico {
+  display: inline-block;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+  color: #2ECC71;
+  line-height: 1.2;
+}
+
+.titulo-historico-pagina {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-top: 0.1rem;
+}
+
+.subtitulo-historico-pagina {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #c4c4ce;
+  line-height: 1.3;
+  margin-top: 0.15rem;
+}
+
+.lista-historico-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.card-pedido-historico {
+  background-color: #ffffff;
+  border-radius: 1.0rem;
+  border: 0.0625rem solid rgba(22, 22, 24, 0.08);
+  border-left: 0.28rem solid #2ECC71;
+  box-shadow: 0 0.3rem 0.95rem rgba(22, 22, 24, 0.07);
+  padding: 0.95rem 1.0rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.topo-pedido-historico {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.0625rem solid rgba(22, 22, 24, 0.08);
+}
+
+.codigo-pedido-historico {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #161618;
+  line-height: 1.2;
+}
+
+.data-pedido-historico {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #71717a;
+  line-height: 1.2;
+}
+
+.itens-pedido-historico {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.item-linha-historico {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.73rem;
+  line-height: 1.35;
+}
+
+.item-nome-detalhe-historico {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  color: #161618;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.item-variacao-historico {
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: #52525b;
+}
+
+.item-subtotal-historico {
+  font-weight: 700;
+  color: #161618;
+  flex-shrink: 0;
+}
+
+.rodape-financeiro-historico {
+  background-color: #161618;
+  color: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.linha-fin-historico {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+}
+
+.linha-fin-historico span {
+  color: #c4c4ce;
+}
+
+.subtotal-historico-destaque {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #2ECC71;
+}
+
+.endereco-pedido-historico {
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: #52525b;
+  background-color: #f2f2f4;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.65rem;
+  line-height: 1.38;
+}
+
+.botao-reenviar-whatsapp {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border-radius: 0.7rem;
+  background-color: #2ECC71;
+  color: #161618;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.botao-reenviar-whatsapp:active {
+  transform: scale(0.97);
+  background-color: #25b060;
+}
+
+.estado-historico-vazio {
+  background-color: #ffffff;
+  border-radius: 1.0rem;
+  border: 0.0625rem solid rgba(22, 22, 24, 0.08);
+  box-shadow: 0 0.3rem 0.95rem rgba(22, 22, 24, 0.06);
+  padding: 1.85rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+}
+
+.estado-historico-vazio[hidden] {
+  display: none;
+}
+
+.icone-historico-vazio {
+  font-size: 2.3rem;
+  color: #B11F1F;
+  line-height: 1;
+}
+
+.titulo-historico-vazio {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #161618;
+}
+
+.texto-historico-vazio {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: #52525b;
+  line-height: 1.42;
+}
+
+.botao-ir-loja-historico {
+  margin-top: 0.35rem;
+  padding: 0.65rem 1.0rem;
+  border-radius: 0.7rem;
+  background-color: #161618;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 0.15s ease;
+}
+
+.botao-ir-loja-historico:active {
+  transform: scale(0.96);
+}
+
+.icone-btn-loja {
   font-size: 1.05rem;
   line-height: 1;
 }
