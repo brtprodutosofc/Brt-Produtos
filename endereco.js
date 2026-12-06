@@ -246,6 +246,72 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${dados.rua}, nº ${dados.numero}${complementoParte} — ${dados.bairro}, ${dados.cidade} - ${dados.estado} • CEP ${dados.cep} • WhatsApp ${dados.telefone}`;
   }
 
+  function formatarDetalheItemWhatsApp(item) {
+    const partes = [];
+    const variacao = String(item.variacao || item.detalhe || item.tamanho || "").trim();
+    const nomeCamiseta = String(item.nomeCamiseta || "").trim();
+
+    if (variacao) {
+      partes.push(variacao);
+    } else if (nomeCamiseta) {
+      partes.push(`Nome: ${nomeCamiseta}`);
+    }
+
+    return partes.join(" | ");
+  }
+
+  function montarMensagemWhatsApp(itens, subtotalPedido, endereco) {
+    const linhasItens = itens.length > 0
+      ? itens.map((item) => {
+          const qtd = Math.max(1, parseInt(item.quantidade, 10) || 1);
+          const nome = item.nome || item.titulo || "Produto";
+          const sub = calcularSubtotalItem(item);
+          const detalhe = formatarDetalheItemWhatsApp(item);
+
+          return detalhe
+            ? `• *${qtd}x ${nome}*\n  ${detalhe} — ${formatarMoeda(sub)}`
+            : `• *${qtd}x ${nome}* — ${formatarMoeda(sub)}`;
+        }).join("\n\n")
+      : "• Nenhum item adicionado no carrinho";
+
+    const blocoEndereco = endereco
+      ? [
+          `• *CEP:* ${endereco.cep}`,
+          `• *Rua/Logradouro:* ${endereco.rua}, Nº ${endereco.numero}`,
+          `• *Complemento:* ${endereco.complemento || "Não informado"}`,
+          `• *Bairro:* ${endereco.bairro}`,
+          `• *Cidade/Estado:* ${endereco.cidade} – ${endereco.estado}`
+        ].join("\n")
+      : "• Endereço não informado";
+
+    const telefoneLinha = endereco && endereco.telefone
+      ? `📱 *TELEFONE/WHATSAPP:* ${endereco.telefone}`
+      : "📱 *TELEFONE/WHATSAPP:* Não informado";
+
+    return [
+      "Olá! 👋 Gostaria de finalizar meu pedido na *brtprodutos – Brota Tchuca Oficial*.",
+      "",
+      "🛒 *RESUMO DO PEDIDO*",
+      "",
+      linhasItens,
+      "",
+      `💰 *SUBTOTAL: ${formatarMoeda(subtotalPedido)}*`,
+      "",
+      "💳 *FORMA DE PAGAMENTO*",
+      FORMA_PAGAMENTO_PIX,
+      "",
+      "📦 *ENDEREÇO DE ENTREGA*",
+      "",
+      blocoEndereco,
+      "",
+      telefoneLinha,
+      "",
+      "Aguardo a confirmação do meu pedido. Obrigado! 🤝",
+      "",
+      "> *Ɓʏ:* shre.ink/brtprodutos ©"
+    ].join("\n");
+  }
+
   function atualizarTelaPagamento() {
     const itens = lerItensPedido();
     const totalPedido = itens.reduce((soma, item) => soma + calcularSubtotalItem(item), 0);
@@ -284,39 +350,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (btnEnviarWhatsApp) {
-      const linhasPedido = itens.length > 0
-        ? itens.map((item) => {
-            const qtd = Math.max(1, parseInt(item.quantidade, 10) || 1);
-            const nome = item.nome || item.titulo || "Produto";
-            const variacao = item.variacao ? ` - ${item.variacao}` : "";
-            const sub = calcularSubtotalItem(item);
-            return `• ${qtd}x ${nome}${variacao} (${formatarMoeda(sub)})`;
-          }).join("\n")
-        : "• Nenhum item adicionado no carrinho";
-
-      const compTexto = dadosEnderecoAtual && dadosEnderecoAtual.complemento
-        ? `\nComplemento: ${dadosEnderecoAtual.complemento}`
-        : "";
-
-      const mensagem = [
-        "Olá! Quero finalizar meu pedido no *brtprodutos* (Brota Tchuca Oficial):",
-        "",
-        "*PEDIDO:*",
-        linhasPedido,
-        "",
-        `*Valor total:* ${formatarMoeda(totalPedido)}`,
-        `*Pagamento:* ${FORMA_PAGAMENTO_PIX}`,
-        "",
-        "*ENDEREÇO DE ENTREGA:*",
-        dadosEnderecoAtual ? `CEP: ${dadosEnderecoAtual.cep}` : "",
-        dadosEnderecoAtual ? `Rua/Logradouro: ${dadosEnderecoAtual.rua}, Nº ${dadosEnderecoAtual.numero}${compTexto}` : "",
-        dadosEnderecoAtual ? `Bairro: ${dadosEnderecoAtual.bairro}` : "",
-        dadosEnderecoAtual ? `Cidade/Estado: ${dadosEnderecoAtual.cidade} - ${dadosEnderecoAtual.estado}` : "",
-        dadosEnderecoAtual ? `Telefone/WhatsApp: ${dadosEnderecoAtual.telefone}` : ""
-      ]
-        .filter(Boolean)
-        .join("\n");
-
+      const mensagem = montarMensagemWhatsApp(itens, totalPedido, dadosEnderecoAtual);
       btnEnviarWhatsApp.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
     }
   }
