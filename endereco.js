@@ -92,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Caminho de etapas, validação de endereço, pagamento exclusivo via Pix e envio para WhatsApp 98988755520
 document.addEventListener("DOMContentLoaded", () => {
   const CHAVE_CARRINHO = "brt_carrinho_itens";
+  const CHAVE_HISTORICO = "brt_historico_pedidos";
   const WHATSAPP_NUMERO = "5598988755520";
   const FORMA_PAGAMENTO_PIX = "Pix";
 
@@ -320,6 +321,42 @@ document.addEventListener("DOMContentLoaded", () => {
     ].join("\n");
   }
 
+  function salvarPedidoNoHistorico(itens, subtotalPedido, endereco, urlWhatsApp) {
+    if (!Array.isArray(itens) || itens.length === 0) return;
+
+    try {
+      const bruto = localStorage.getItem(CHAVE_HISTORICO);
+      const atuais = bruto ? JSON.parse(bruto) : [];
+      const lista = Array.isArray(atuais) ? atuais : [];
+
+      const itensFormatados = itens.map((item) => {
+        const detalhe = formatarDetalheItemWhatsApp(item);
+        return {
+          nome: String(item.nome || item.titulo || "Produto"),
+          variacao: detalhe || String(item.variacao || item.detalhe || item.tamanho || ""),
+          quantidade: Math.max(1, parseInt(item.quantidade, 10) || 1),
+          subtotal: Number(calcularSubtotalItem(item).toFixed(2))
+        };
+      });
+
+      const numeroSeq = String(lista.length + 1).padStart(3, "0");
+      const novoPedido = {
+        id: `pedido-${Date.now()}`,
+        codigo: `#${numeroSeq}`,
+        dataHora: new Date().toISOString(),
+        itens: itensFormatados,
+        subtotal: Number(subtotalPedido || 0),
+        pagamento: FORMA_PAGAMENTO_PIX,
+        enderecoResumo: montarResumoEnderecoTexto(endereco),
+        whatsappUrl: urlWhatsApp
+      };
+
+      lista.unshift(novoPedido);
+      localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(lista.slice(0, 30)));
+      window.dispatchEvent(new CustomEvent("brt:historico-atualizado", { detail: { pedidos: lista } }));
+    } catch (_) {}
+  }
+
   function atualizarTelaPagamento() {
     const itens = lerItensPedido();
     const totalPedido = itens.reduce((soma, item) => soma + calcularSubtotalItem(item), 0);
@@ -368,8 +405,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const itens = lerItensPedido();
       const totalPedido = itens.reduce((soma, item) => soma + calcularSubtotalItem(item), 0);
       const mensagem = montarMensagemWhatsApp(itens, totalPedido, dadosEnderecoAtual);
-      btnEnviarWhatsApp.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+      const urlFinal = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+      btnEnviarWhatsApp.href = urlFinal;
 
+      salvarPedidoNoHistorico(itens, totalPedido, dadosEnderecoAtual, urlFinal);
       limparCarrinhoAposEnvio();
 
       if (listaPedidoPagamento) {
