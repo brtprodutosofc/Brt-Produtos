@@ -62,7 +62,7 @@
         </div>
       </div>
 
-      <!-- Nome, valor, tamanho, quantidade (mínimo 1), botão adicionar ao carrinho e descrição -->
+      <!-- Nome, valor, tamanho, quantidade (mínimo 1), nome na camiseta, botão adicionar ao carrinho e descrição -->
       <article class="card-informacoes-camiseta">
         <div class="topo-nome-camiseta">
           <h1 id="nome-camiseta-detalhe" class="nome-camiseta-detalhe">Camiseta Brota Tchuca Preta</h1>
@@ -113,6 +113,26 @@
               <span class="material-symbols-outlined icone-qtd-camiseta" aria-hidden="true">add</span>
             </button>
           </div>
+        </div>
+
+        <!-- Campo para o nome personalizado na camiseta -->
+        <div class="bloco-nome-camiseta">
+          <label for="input-nome-camiseta" class="titulo-nome-camiseta">Nome na camiseta</label>
+          <div class="caixa-input-nome-camiseta">
+            <span class="material-symbols-outlined icone-input-nome-camiseta" aria-hidden="true">edit</span>
+            <input
+              type="text"
+              id="input-nome-camiseta"
+              class="input-nome-camiseta"
+              placeholder="Digite o nome para colocar na camiseta"
+              maxlength="30"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <p id="erro-nome-camiseta" class="erro-nome-camiseta" aria-live="polite"></p>
         </div>
 
         <button
