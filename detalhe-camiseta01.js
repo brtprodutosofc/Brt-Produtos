@@ -10,9 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
   });
 
-  // Bloqueia copiar, recortar e colar via eventos do navegador
+  // Bloqueia copiar, recortar e colar apenas fora do campo de nome da camiseta
   ["copy", "cut", "paste"].forEach((evento) => {
     document.addEventListener(evento, (e) => {
+      if (e.target && e.target.id === "input-nome-camiseta") return;
       e.preventDefault();
     });
   });
@@ -118,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pageshow", atualizarBolinhaCarrinho);
 });
 
-// Tamanho (P, M, G, GG), quantidade mínima 1, cálculo do valor (R$ 69,00) e botão de adicionar ao carrinho
+// Tamanho (P, M, G, GG), quantidade mínima 1, nome na camiseta, cálculo do valor (R$ 69,00) e botão de adicionar ao carrinho
 document.addEventListener("DOMContentLoaded", () => {
   const CHAVE_CARRINHO = "brt_carrinho_itens";
   const botoesTamanho = document.querySelectorAll("[data-tamanho]");
@@ -126,6 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnDiminuir = document.getElementById("btn-diminuir-camiseta");
   const btnAumentar = document.getElementById("btn-aumentar-camiseta");
   const spanQtd = document.getElementById("qtd-camiseta");
+  const inputNome = document.getElementById("input-nome-camiseta");
+  const caixaNome = inputNome ? inputNome.closest(".caixa-input-nome-camiseta") : null;
+  const erroNome = document.getElementById("erro-nome-camiseta");
   const elTotal = document.getElementById("valor-total-camiseta");
   const elTextoBotao = document.getElementById("texto-botao-carrinho");
   const btnAdicionarCarrinho = document.getElementById("btn-adicionar-carrinho");
@@ -146,13 +150,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function salvarCamisetaNoCarrinho(tamanhoEscolhido, qtdEscolhida) {
+  function limparErroNome() {
+    if (erroNome) {
+      erroNome.textContent = "";
+    }
+    if (caixaNome) {
+      caixaNome.classList.remove("invalido");
+    }
+  }
+
+  function mostrarErroNome(mensagem) {
+    if (erroNome) {
+      erroNome.textContent = mensagem;
+    }
+    if (caixaNome) {
+      caixaNome.classList.add("invalido");
+    }
+  }
+
+  function salvarCamisetaNoCarrinho(tamanhoEscolhido, qtdEscolhida, nomePersonalizado) {
     try {
       const bruto = localStorage.getItem(CHAVE_CARRINHO);
       const listaAtual = bruto ? JSON.parse(bruto) : [];
       const itens = Array.isArray(listaAtual) ? listaAtual.slice() : [];
 
-      const idItem = `camiseta-01-${tamanhoEscolhido}`;
+      const nomeLimpo = String(nomePersonalizado || "").trim();
+      const sufixoNome = nomeLimpo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const idItem = `camiseta-01-${tamanhoEscolhido}-${sufixoNome}`;
       const qtdNova = Math.max(1, Number(qtdEscolhida || 1));
       const indiceExistente = itens.findIndex((item) => item && item.id === idItem);
 
@@ -165,7 +189,8 @@ document.addEventListener("DOMContentLoaded", () => {
         itens.push({
           id: idItem,
           nome: "Camiseta Brota Tchuca Preta",
-          variacao: `Tamanho ${tamanhoEscolhido}`,
+          variacao: `Tamanho ${tamanhoEscolhido} • Nome: ${nomeLimpo}`,
+          nomeCamiseta: nomeLimpo,
           quantidade: qtdNova,
           precoUnitario: PRECO_UNITARIO,
           subtotal: Number((qtdNova * PRECO_UNITARIO).toFixed(2)),
@@ -247,6 +272,14 @@ document.addEventListener("DOMContentLoaded", () => {
     atualizarCalculo();
   });
 
+  if (inputNome) {
+    inputNome.addEventListener("input", () => {
+      if (inputNome.value.trim().length > 0) {
+        limparErroNome();
+      }
+    });
+  }
+
   const popupCarrinho = document.getElementById("popup-carrinho-camiseta");
   const textoPopup = document.getElementById("texto-popup-carrinho");
   const iconeBotao = btnAdicionarCarrinho.querySelector(".icone-carrinho-camiseta");
@@ -268,9 +301,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3200);
   }
 
-  // Animação de carregando por 4s bloqueando cliques em tamanho/quantidade, com rolagem livre
+  // Animação de carregando por 4s bloqueando cliques em tamanho/quantidade/nome, com rolagem livre
   vincularToqueRapido(btnAdicionarCarrinho, () => {
     if (estaCarregando) return;
+
+    const nomeEscolhido = inputNome ? inputNome.value.trim() : "";
+    if (!nomeEscolhido) {
+      mostrarErroNome("Digite o nome que você quer na camiseta.");
+      if (inputNome) {
+        inputNome.focus();
+      }
+      return;
+    }
+
+    limparErroNome();
     estaCarregando = true;
 
     const tamanhoParaSalvar = tamanhoAtual;
@@ -289,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     clearTimeout(timerCarregamento);
     timerCarregamento = setTimeout(() => {
-      salvarCamisetaNoCarrinho(tamanhoParaSalvar, qtdParaSalvar);
+      salvarCamisetaNoCarrinho(tamanhoParaSalvar, qtdParaSalvar, nomeEscolhido);
 
       estaCarregando = false;
       if (cardInformacoes) {
@@ -304,6 +348,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       tamanhoAtual = "P";
       quantidade = 1;
+      if (inputNome) {
+        inputNome.value = "";
+      }
+      limparErroNome();
       atualizarCalculo();
 
       mostrarPopupSuave("Seu pedido já foi para o carrinho!");
