@@ -91,6 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Caminho de etapas, validação de endereço, pagamento exclusivo via Pix e envio para WhatsApp 98988755520
 document.addEventListener("DOMContentLoaded", () => {
+  const CHAVE_CARRINHO = "brt_carrinho_itens";
   const WHATSAPP_NUMERO = "5598988755520";
   const FORMA_PAGAMENTO_PIX = "Pix";
 
@@ -194,12 +195,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function lerItensPedido() {
     try {
-      const bruto = localStorage.getItem("brt_carrinho_itens");
+      const bruto = localStorage.getItem(CHAVE_CARRINHO);
       const parsed = bruto ? JSON.parse(bruto) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch (_) {
       return [];
     }
+  }
+
+  function limparCarrinhoAposEnvio() {
+    try {
+      localStorage.setItem(CHAVE_CARRINHO, JSON.stringify([]));
+      window.dispatchEvent(new CustomEvent("brt:carrinho-atualizado", { detail: { itens: [] } }));
+    } catch (_) {}
   }
 
   function formatarCep(valor) {
@@ -353,6 +361,21 @@ document.addEventListener("DOMContentLoaded", () => {
       const mensagem = montarMensagemWhatsApp(itens, totalPedido, dadosEnderecoAtual);
       btnEnviarWhatsApp.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
     }
+  }
+
+  if (btnEnviarWhatsApp) {
+    btnEnviarWhatsApp.addEventListener("click", () => {
+      const itens = lerItensPedido();
+      const totalPedido = itens.reduce((soma, item) => soma + calcularSubtotalItem(item), 0);
+      const mensagem = montarMensagemWhatsApp(itens, totalPedido, dadosEnderecoAtual);
+      btnEnviarWhatsApp.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+
+      limparCarrinhoAposEnvio();
+
+      if (listaPedidoPagamento) {
+        listaPedidoPagamento.innerHTML = `<p class="pedido-vazio-aviso">Pedido enviado para o WhatsApp e carrinho limpo.</p>`;
+      }
+    });
   }
 
   inputCep.addEventListener("input", () => {
