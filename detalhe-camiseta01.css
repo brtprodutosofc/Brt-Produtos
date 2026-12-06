@@ -377,9 +377,86 @@ svg {
   background-color: #B11F1F;
 }
 
-/* Bloqueia apenas cliques nos controles de tamanho e quantidade durante os 4s, mantendo a rolagem livre */
+/* Campo de nome na camiseta */
+.bloco-nome-camiseta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.titulo-nome-camiseta {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #161618;
+  line-height: 1.2;
+}
+
+.caixa-input-nome-camiseta {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.72rem;
+  background-color: #f2f2f4;
+  border: 0.09375rem solid rgba(22, 22, 24, 0.14);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.caixa-input-nome-camiseta:focus-within {
+  background-color: #ffffff;
+  border-color: #161618;
+}
+
+.caixa-input-nome-camiseta.invalido {
+  background-color: #ffffff;
+  border-color: #B11F1F;
+}
+
+.icone-input-nome-camiseta {
+  font-size: 1.05rem;
+  color: #B11F1F;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.input-nome-camiseta {
+  flex: 1;
+  min-width: 0;
+  height: 2.0rem;
+  border: none;
+  background: transparent;
+  color: #161618;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+.input-nome-camiseta::placeholder {
+  color: #71717a;
+  font-weight: 400;
+}
+
+.erro-nome-camiseta {
+  min-height: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #B11F1F;
+  line-height: 1.25;
+}
+
+/* Bloqueia apenas cliques nos controles de tamanho, quantidade e campo de nome durante os 4s, mantendo a rolagem livre */
 .card-informacoes-camiseta.em-carregamento-carrinho .btn-tamanho-camiseta,
-.card-informacoes-camiseta.em-carregamento-carrinho .btn-qtd-camiseta {
+.card-informacoes-camiseta.em-carregamento-carrinho .btn-qtd-camiseta,
+.card-informacoes-camiseta.em-carregamento-carrinho .input-nome-camiseta {
   pointer-events: none;
   opacity: 0.55;
 }
@@ -627,4 +704,4 @@ svg {
   font-weight: 600;
   letter-spacing: 0.02rem;
   line-height: 1.1;
-}
+  }
