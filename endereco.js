@@ -111,6 +111,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const elFormaPagamento = document.getElementById("forma-pagamento-selecionada");
   const elTotalPagamento = document.getElementById("valor-total-pagamento");
 
+  const inputNomeCompleto = document.getElementById("nome-completo-entrega");
+  const inputCpf = document.getElementById("cpf-entrega");
+  const inputEmail = document.getElementById("email-entrega");
   const inputCep = document.getElementById("cep-entrega");
   const inputRua = document.getElementById("rua-entrega");
   const inputNumero = document.getElementById("numero-entrega");
@@ -123,7 +126,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const indicadores = document.querySelectorAll("[data-step-indicator]");
   const linhasCaminho = document.querySelectorAll(".linha-caminho");
 
-  if (!formEndereco || !secaoResumo || !secaoPagamento || !inputCep || !inputRua || !inputNumero || !inputBairro || !inputCidade || !selectEstado || !inputTelefone) {
+  if (
+    !formEndereco ||
+    !secaoResumo ||
+    !secaoPagamento ||
+    !inputNomeCompleto ||
+    !inputCpf ||
+    !inputEmail ||
+    !inputCep ||
+    !inputRua ||
+    !inputNumero ||
+    !inputBairro ||
+    !inputCidade ||
+    !selectEstado ||
+    !inputTelefone
+  ) {
     return;
   }
 
@@ -211,6 +228,56 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (_) {}
   }
 
+  function formatarCpf(valor) {
+    const digitos = valor.replace(/\D/g, "").slice(0, 11);
+    if (digitos.length <= 3) return digitos;
+    if (digitos.length <= 6) return `${digitos.slice(0, 3)}.${digitos.slice(3)}`;
+    if (digitos.length <= 9) return `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6)}`;
+    return `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-${digitos.slice(9)}`;
+  }
+
+  function validarCpf(cpfStr) {
+    const digitos = cpfStr.replace(/\D/g, "");
+    if (digitos.length !== 11) return false;
+    if (/^(\d)\1{10}$/.test(digitos)) return false;
+
+    let soma = 0;
+    for (let i = 0; i < 9; i += 1) {
+      soma += Number(digitos.charAt(i)) * (10 - i);
+    }
+    let resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) resto = 0;
+    if (resto !== Number(digitos.charAt(9))) return false;
+
+    soma = 0;
+    for (let i = 0; i < 10; i += 1) {
+      soma += Number(digitos.charAt(i)) * (11 - i);
+    }
+    resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) resto = 0;
+    return resto === Number(digitos.charAt(10));
+  }
+
+  function validarEmailCompleto(emailStr) {
+    const limpo = emailStr.trim();
+    if (!limpo || /\s/.test(limpo)) return false;
+    const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!regexEmail.test(limpo)) return false;
+
+    const partes = limpo.split("@");
+    if (partes.length !== 2) return false;
+    const [usuario, dominio] = partes;
+    if (!usuario || usuario.length < 2 || usuario.startsWith(".") || usuario.endsWith(".")) return false;
+    if (!dominio || dominio.startsWith(".") || dominio.endsWith(".") || dominio.includes("..")) return false;
+
+    const blocosDominio = dominio.split(".");
+    if (blocosDominio.length < 2) return false;
+    const extensao = blocosDominio[blocosDominio.length - 1];
+    const nomeProvedor = blocosDominio[blocosDominio.length - 2];
+
+    return nomeProvedor.length >= 2 && extensao.length >= 2;
+  }
+
   function formatarCep(valor) {
     const digitos = valor.replace(/\D/g, "").slice(0, 8);
     if (digitos.length <= 5) return digitos;
@@ -252,7 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function montarResumoEnderecoTexto(dados) {
     if (!dados) return "";
     const complementoParte = dados.complemento ? ` (${dados.complemento})` : "";
-    return `${dados.rua}, nº ${dados.numero}${complementoParte} — ${dados.bairro}, ${dados.cidade} - ${dados.estado} • CEP ${dados.cep} • WhatsApp ${dados.telefone}`;
+    return `${dados.nomeCompleto} • CPF ${dados.cpf} • ${dados.email} • ${dados.rua}, nº ${dados.numero}${complementoParte} — ${dados.bairro}, ${dados.cidade} - ${dados.estado} • CEP ${dados.cep} • WhatsApp ${dados.telefone}`;
   }
 
   function formatarDetalheItemWhatsApp(item) {
@@ -283,6 +350,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }).join("\n\n")
       : "• Nenhum item adicionado no carrinho";
 
+    const blocoCliente = endereco
+      ? [
+          `• *Nome completo:* ${endereco.nomeCompleto}`,
+          `• *CPF:* ${endereco.cpf}`,
+          `• *E-mail:* ${endereco.email}`
+        ].join("\n")
+      : "• Dados do cliente não informados";
+
     const blocoEndereco = endereco
       ? [
           `• *CEP:* ${endereco.cep}`,
@@ -308,6 +383,10 @@ document.addEventListener("DOMContentLoaded", () => {
       "",
       "💳 *FORMA DE PAGAMENTO*",
       FORMA_PAGAMENTO_PIX,
+      "",
+      "👤 *DADOS DO CLIENTE*",
+      "",
+      blocoCliente,
       "",
       "📦 *ENDEREÇO DE ENTREGA*",
       "",
@@ -417,6 +496,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  inputCpf.addEventListener("input", () => {
+    inputCpf.value = formatarCpf(inputCpf.value);
+    setErroCampo(inputCpf, "erro-cpf", "");
+  });
+
+  inputEmail.addEventListener("input", () => {
+    setErroCampo(inputEmail, "erro-email", "");
+  });
+
   inputCep.addEventListener("input", () => {
     inputCep.value = formatarCep(inputCep.value);
     setErroCampo(inputCep, "erro-cep", "");
@@ -428,6 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   [
+    [inputNomeCompleto, "erro-nome-completo"],
     [inputRua, "erro-rua"],
     [inputNumero, "erro-numero"],
     [inputBairro, "erro-bairro"],
@@ -442,6 +531,9 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
 
     let valido = true;
+    const nomeCompletoVal = inputNomeCompleto.value.trim().replace(/\s+/g, " ");
+    const cpfVal = inputCpf.value.trim();
+    const emailVal = inputEmail.value.trim();
     const cepLimpo = inputCep.value.replace(/\D/g, "");
     const ruaVal = inputRua.value.trim();
     const numeroVal = inputNumero.value.trim();
@@ -450,6 +542,28 @@ document.addEventListener("DOMContentLoaded", () => {
     const cidadeVal = inputCidade.value.trim();
     const estadoVal = selectEstado.value.trim();
     const telLimpo = inputTelefone.value.replace(/\D/g, "");
+
+    const partesNome = nomeCompletoVal.split(" ").filter(Boolean);
+    if (partesNome.length < 2 || nomeCompletoVal.length < 5) {
+      setErroCampo(inputNomeCompleto, "erro-nome-completo", "Informe seu nome completo (nome e sobrenome).");
+      valido = false;
+    } else {
+      setErroCampo(inputNomeCompleto, "erro-nome-completo", "");
+    }
+
+    if (!validarCpf(cpfVal)) {
+      setErroCampo(inputCpf, "erro-cpf", "Informe um CPF válido com 11 números.");
+      valido = false;
+    } else {
+      setErroCampo(inputCpf, "erro-cpf", "");
+    }
+
+    if (!validarEmailCompleto(emailVal)) {
+      setErroCampo(inputEmail, "erro-email", "Informe um e-mail completo válido (ex: nome@dominio.com).");
+      valido = false;
+    } else {
+      setErroCampo(inputEmail, "erro-email", "");
+    }
 
     if (cepLimpo.length !== 8) {
       setErroCampo(inputCep, "erro-cep", "Informe um CEP válido com 8 números.");
@@ -503,6 +617,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!valido) return;
 
     dadosEnderecoAtual = {
+      nomeCompleto: nomeCompletoVal,
+      cpf: formatarCpf(cpfVal),
+      email: emailVal,
       cep: inputCep.value,
       rua: ruaVal,
       numero: numeroVal,
@@ -552,4 +669,4 @@ document.addEventListener("DOMContentLoaded", () => {
       atualizarCaminho(2);
     });
   }
-});
+});                                
