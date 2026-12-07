@@ -269,6 +269,52 @@ svg {
   letter-spacing: 0.02rem;
 }
 
+/* Seleção de gênero Masculino / Feminino */
+.bloco-genero-camiseta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.titulo-genero-camiseta {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #161618;
+  line-height: 1.2;
+}
+
+.grade-genero-camiseta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.btn-genero-camiseta {
+  padding: 0.58rem 0.5rem;
+  border-radius: 0.65rem;
+  border: 0.09375rem solid rgba(22, 22, 24, 0.14);
+  background-color: #f2f2f4;
+  color: #161618;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-genero-camiseta:active {
+  transform: scale(0.96);
+}
+
+.btn-genero-camiseta.ativo {
+  background-color: #161618;
+  border-color: #B11F1F;
+  color: #ffffff;
+  box-shadow: 0 0.2rem 0.55rem rgba(177, 31, 31, 0.22);
+}
+
 /* Seleção de tamanho P, M, G, GG */
 .bloco-tamanho-camiseta {
   display: flex;
@@ -377,7 +423,8 @@ svg {
   background-color: #B11F1F;
 }
 
-/* Bloqueia apenas cliques nos controles de tamanho e quantidade durante os 4s, mantendo a rolagem livre */
+/* Bloqueia apenas cliques nos controles de gênero, tamanho e quantidade durante os 4s, mantendo a rolagem livre */
+.card-informacoes-camiseta.em-carregamento-carrinho .btn-genero-camiseta,
 .card-informacoes-camiseta.em-carregamento-carrinho .btn-tamanho-camiseta,
 .card-informacoes-camiseta.em-carregamento-carrinho .btn-qtd-camiseta {
   pointer-events: none;
@@ -627,4 +674,4 @@ svg {
   font-weight: 600;
   letter-spacing: 0.02rem;
   line-height: 1.1;
-}
+  }
