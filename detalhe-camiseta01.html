@@ -62,16 +62,25 @@
         </div>
       </div>
 
-      <!-- Nome, valor, tamanho, quantidade (mínimo 1), nome na camiseta, botão adicionar ao carrinho e descrição -->
+      <!-- Nome, valor, gênero, tamanho, quantidade (mínimo 1), nome na camiseta, botão adicionar ao carrinho e descrição -->
       <article class="card-informacoes-camiseta">
         <div class="topo-nome-camiseta">
           <h1 id="nome-camiseta-detalhe" class="nome-camiseta-detalhe">Camiseta Brota Tchuca Preta</h1>
-          <span id="tamanho-selecionado-texto" class="tamanho-selecionado-texto">Tamanho: P</span>
+          <span id="tamanho-selecionado-texto" class="tamanho-selecionado-texto">Masculino • Tamanho: P</span>
         </div>
 
         <div class="bloco-valor-camiseta">
           <span class="rotulo-valor-camiseta">Valor</span>
           <strong id="valor-total-camiseta" class="valor-total-camiseta" aria-live="polite">R$ 69,00</strong>
+        </div>
+
+        <!-- Seleção de gênero: Masculino (pré-selecionado) e Feminino -->
+        <div class="bloco-genero-camiseta">
+          <span class="titulo-genero-camiseta">Modelagem</span>
+          <div class="grade-genero-camiseta" role="radiogroup" aria-label="Escolha a modelagem masculina ou feminina">
+            <button type="button" class="btn-genero-camiseta ativo" data-genero="Masculino" aria-pressed="true">Masculino</button>
+            <button type="button" class="btn-genero-camiseta" data-genero="Feminino" aria-pressed="false">Feminino</button>
+          </div>
         </div>
 
         <!-- Seleção de tamanho: P, M, G, GG -->
