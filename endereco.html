@@ -75,10 +75,63 @@
       <form id="form-endereco-entrega" class="card-etapa-endereco" novalidate>
         <div class="topo-card-endereco">
           <span class="selo-etapa-endereco">ETAPA 1 DE 3</span>
-          <h2 class="titulo-card-endereco">Endereço de entrega</h2>
+          <h2 class="titulo-card-endereco">Dados e endereço de entrega</h2>
           <p class="subtitulo-card-endereco">
-            Preencha os dados onde seu pedido será enviado. Apenas o complemento é opcional.
+            Preencha seus dados e onde seu pedido será enviado. Apenas o complemento é opcional.
           </p>
+        </div>
+
+        <!-- Nome completo -->
+        <div class="grupo-campo-endereco">
+          <label for="nome-completo-entrega" class="label-campo-endereco">
+            Nome completo <span class="marcador-obrigatorio">*obrigatório</span>
+          </label>
+          <input
+            type="text"
+            id="nome-completo-entrega"
+            name="nomeCompleto"
+            class="input-campo-endereco"
+            placeholder="Seu nome e sobrenome"
+            autocomplete="name"
+            required
+          />
+          <span class="mensagem-erro-campo" id="erro-nome-completo" aria-live="polite"></span>
+        </div>
+
+        <!-- CPF -->
+        <div class="grupo-campo-endereco">
+          <label for="cpf-entrega" class="label-campo-endereco">
+            CPF <span class="marcador-obrigatorio">*obrigatório</span>
+          </label>
+          <input
+            type="text"
+            id="cpf-entrega"
+            name="cpf"
+            class="input-campo-endereco"
+            placeholder="000.000.000-00"
+            inputmode="numeric"
+            maxlength="14"
+            required
+          />
+          <span class="mensagem-erro-campo" id="erro-cpf" aria-live="polite"></span>
+        </div>
+
+        <!-- E-mail -->
+        <div class="grupo-campo-endereco">
+          <label for="email-entrega" class="label-campo-endereco">
+            E-mail <span class="marcador-obrigatorio">*obrigatório</span>
+          </label>
+          <input
+            type="email"
+            id="email-entrega"
+            name="email"
+            class="input-campo-endereco"
+            placeholder="seuemail@exemplo.com"
+            inputmode="email"
+            autocomplete="email"
+            required
+          />
+          <span class="mensagem-erro-campo" id="erro-email" aria-live="polite"></span>
         </div>
 
         <!-- CEP -->
@@ -258,7 +311,7 @@
           <span class="selo-etapa-endereco">ETAPA 2 DE 3</span>
           <h2 class="titulo-card-endereco">Resumo e pagamento via Pix</h2>
           <p class="subtitulo-card-endereco">
-            Confira seu endereço. O pagamento deste pedido é feito exclusivamente via Pix.
+            Confira seus dados e endereço. O pagamento deste pedido é feito exclusivamente via Pix.
           </p>
         </div>
 
@@ -275,7 +328,7 @@
         <div class="acoes-etapa-endereco">
           <button type="button" id="btn-voltar-formulario-endereco" class="botao-editar-endereco">
             <span class="material-symbols-outlined icone-voltar" aria-hidden="true">edit</span>
-            <span>Editar endereço</span>
+            <span>Editar dados</span>
           </button>
 
           <button type="button" id="btn-ir-para-pagamento" class="botao-prosseguir-etapa">
