@@ -119,9 +119,10 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pageshow", atualizarBolinhaCarrinho);
 });
 
-// Tamanho (P, M, G, GG), quantidade mínima 1, nome na camiseta, cálculo do valor (R$ 69,00) e botão de adicionar ao carrinho
+// Gênero (Masculino/Feminino), Tamanho (P, M, G, GG), quantidade mínima 1, nome na camiseta, cálculo do valor (R$ 69,00) e botão de adicionar ao carrinho
 document.addEventListener("DOMContentLoaded", () => {
   const CHAVE_CARRINHO = "brt_carrinho_itens";
+  const botoesGenero = document.querySelectorAll("[data-genero]");
   const botoesTamanho = document.querySelectorAll("[data-tamanho]");
   const textoTamanho = document.getElementById("tamanho-selecionado-texto");
   const btnDiminuir = document.getElementById("btn-diminuir-camiseta");
@@ -139,6 +140,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!btnDiminuir || !btnAumentar || !spanQtd || !elTotal || !elTextoBotao || !btnAdicionarCarrinho) return;
 
   const PRECO_UNITARIO = 69.00;
+  const IMAGENS_GENERO = {
+    Masculino: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/model.1.png",
+    Feminino: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/fem-model1.png"
+  };
+
+  let generoAtual = "Masculino";
   let tamanhoAtual = "P";
   let quantidade = 1;
   let estaCarregando = false;
@@ -168,33 +175,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function salvarCamisetaNoCarrinho(tamanhoEscolhido, qtdEscolhida, nomePersonalizado) {
+  function atualizarImagemGenero() {
+    if (!imgDestaque) return;
+    const novaImagem = IMAGENS_GENERO[generoAtual] || IMAGENS_GENERO.Masculino;
+    if (imgDestaque.src !== novaImagem) {
+      imgDestaque.src = novaImagem;
+    }
+  }
+
+  function salvarCamisetaNoCarrinho(generoEscolhido, tamanhoEscolhido, qtdEscolhida, nomePersonalizado) {
     try {
       const bruto = localStorage.getItem(CHAVE_CARRINHO);
       const listaAtual = bruto ? JSON.parse(bruto) : [];
       const itens = Array.isArray(listaAtual) ? listaAtual.slice() : [];
 
       const nomeLimpo = String(nomePersonalizado || "").trim();
+      const sufixoGenero = String(generoEscolhido || "Masculino").toLowerCase().replace(/[^a-z0-9]+/g, "-");
       const sufixoNome = nomeLimpo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      const idItem = `camiseta-01-${tamanhoEscolhido}-${sufixoNome}`;
+      const idItem = `camiseta-01-${sufixoGenero}-${tamanhoEscolhido}-${sufixoNome}`;
       const qtdNova = Math.max(1, Number(qtdEscolhida || 1));
       const indiceExistente = itens.findIndex((item) => item && item.id === idItem);
+      const imagemSalva = IMAGENS_GENERO[generoEscolhido] || (imgDestaque && imgDestaque.src ? imgDestaque.src : "");
 
       if (indiceExistente >= 0) {
         const qtdSomada = Number(itens[indiceExistente].quantidade || 0) + qtdNova;
         itens[indiceExistente].quantidade = qtdSomada;
         itens[indiceExistente].precoUnitario = PRECO_UNITARIO;
         itens[indiceExistente].subtotal = Number((qtdSomada * PRECO_UNITARIO).toFixed(2));
+        itens[indiceExistente].imagem = imagemSalva;
       } else {
         itens.push({
           id: idItem,
           nome: "Camiseta Brota Tchuca Preta",
-          variacao: `Tamanho ${tamanhoEscolhido} • Nome: ${nomeLimpo}`,
+          variacao: `${generoEscolhido} • Tamanho ${tamanhoEscolhido} • Nome: ${nomeLimpo}`,
           nomeCamiseta: nomeLimpo,
           quantidade: qtdNova,
           precoUnitario: PRECO_UNITARIO,
           subtotal: Number((qtdNova * PRECO_UNITARIO).toFixed(2)),
-          imagem: imgDestaque && imgDestaque.src ? imgDestaque.src : ""
+          imagem: imagemSalva
         });
       }
 
@@ -211,14 +229,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const total = quantidade * PRECO_UNITARIO;
     const totalFormatado = formatarMoeda(total);
 
+    botoesGenero.forEach((btn) => {
+      const ativo = btn.dataset.genero === generoAtual;
+      btn.classList.toggle("ativo", ativo);
+      btn.setAttribute("aria-pressed", String(ativo));
+    });
+
     botoesTamanho.forEach((btn) => {
       const ativo = btn.dataset.tamanho === tamanhoAtual;
       btn.classList.toggle("ativo", ativo);
       btn.setAttribute("aria-pressed", String(ativo));
     });
 
+    atualizarImagemGenero();
+
     if (textoTamanho) {
-      textoTamanho.textContent = `Tamanho: ${tamanhoAtual}`;
+      textoTamanho.textContent = `${generoAtual} • Tamanho: ${tamanhoAtual}`;
     }
 
     spanQtd.textContent = String(quantidade);
@@ -249,6 +275,14 @@ document.addEventListener("DOMContentLoaded", () => {
       acao();
     });
   }
+
+  botoesGenero.forEach((btn) => {
+    vincularToqueRapido(btn, () => {
+      if (estaCarregando) return;
+      generoAtual = btn.dataset.genero || "Masculino";
+      atualizarCalculo();
+    });
+  });
 
   botoesTamanho.forEach((btn) => {
     vincularToqueRapido(btn, () => {
@@ -301,7 +335,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3200);
   }
 
-  // Animação de carregando por 4s bloqueando cliques em tamanho/quantidade/nome, com rolagem livre
+  // Animação de carregando por 4s bloqueando cliques em gênero/tamanho/quantidade/nome, com rolagem livre
   vincularToqueRapido(btnAdicionarCarrinho, () => {
     if (estaCarregando) return;
 
@@ -317,6 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
     limparErroNome();
     estaCarregando = true;
 
+    const generoParaSalvar = generoAtual;
     const tamanhoParaSalvar = tamanhoAtual;
     const qtdParaSalvar = quantidade;
 
@@ -333,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     clearTimeout(timerCarregamento);
     timerCarregamento = setTimeout(() => {
-      salvarCamisetaNoCarrinho(tamanhoParaSalvar, qtdParaSalvar, nomeEscolhido);
+      salvarCamisetaNoCarrinho(generoParaSalvar, tamanhoParaSalvar, qtdParaSalvar, nomeEscolhido);
 
       estaCarregando = false;
       if (cardInformacoes) {
@@ -346,6 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
         iconeBotao.textContent = "add_shopping_cart";
       }
 
+      generoAtual = "Masculino";
       tamanhoAtual = "P";
       quantidade = 1;
       if (inputNome) {
