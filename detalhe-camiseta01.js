@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!btnDiminuir || !btnAumentar || !spanQtd || !elTotal || !elTextoBotao || !btnAdicionarCarrinho) return;
 
-  const PRECO_UNITARIO = 69.00;
+  const PRECO_UNITARIO = 79.90;
   const IMAGENS_GENERO = {
     Masculino: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/model.1.png",
     Feminino: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/fem-model1.png"
