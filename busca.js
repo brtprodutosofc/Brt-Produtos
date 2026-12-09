@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tipo: "produto",
       categoria: "Camiseta",
       titulo: "Camiseta Brota Tchuca Preta",
-      detalhe: "R$ 69,00",
+      detalhe: "R$ 79,90",
       destaquePreco: true,
       imagem: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/model.1.png",
       link: "detalhe-camiseta01.html",
