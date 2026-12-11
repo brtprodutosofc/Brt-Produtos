@@ -1,0 +1,550 @@
+/* ——— 🌍 CONFIGURAÇÕES GLOBAIS ——— 🌍 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Remove borda/contorno padrão de foco ao clicar ou tocar */
+*:focus {
+  outline: none;
+}
+
+/* Ajuda a evitar zoom por duplo toque e melhora resposta ao toque */
+html {
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100dvh;
+  padding-top: 0;
+  padding-bottom: 4.4rem;
+  background-color: #f2f2f4;
+  overflow-x: hidden;
+}
+
+/* Impede arrastar e interações diretas de toque/clique em imagens */
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Topo quase preto responsivo em rem */
+.topo-site {
+  position: relative;
+  width: 100%;
+  height: 3.0rem;
+  padding: 0.45rem 1.25rem;
+  background-color: #161618;
+  border-radius: 0;
+  box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.link-logo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-decoration: none;
+  flex-shrink: 0;
+  -webkit-user-drag: none;
+}
+
+.logo-topo {
+  height: 3.5rem;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Container do carrossel de frases */
+.carrossel-topo {
+  position: relative;
+  flex: 1;
+  height: 1.4rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Estilo e transição suave com desfoque das frases */
+.frase-topo {
+  position: absolute;
+  width: 100%;
+  text-align: right;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 0.71rem;
+  letter-spacing: 0.05rem;
+  color: #2ECC71;
+  opacity: 0;
+  filter: blur(0.25rem);
+  transform: translateY(0.8rem);
+  transition: transform 0.65s ease, opacity 0.65s ease, filter 0.65s ease;
+  pointer-events: none;
+}
+
+.frase-topo.ativa {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.frase-topo.saindo {
+  opacity: 0;
+  filter: blur(0.25rem);
+  transform: translateY(-0.8rem);
+}
+
+/* Área principal da página */
+.conteudo-principal {
+  width: 100%;
+  padding: 1.25rem 1.25rem 1.5rem 1.25rem;
+}
+
+.secao-detalhe-produto {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.link-voltar-produtos {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #161618;
+  background-color: #ffffff;
+  border: 0.0625rem solid rgba(22, 22, 24, 0.08);
+  padding: 0.42rem 0.7rem;
+  border-radius: 0.65rem;
+  box-shadow: 0 0.2rem 0.6rem rgba(22, 22, 24, 0.05);
+  transition: transform 0.15s ease, color 0.2s ease;
+}
+
+.link-voltar-produtos:active {
+  transform: scale(0.97);
+  color: #B11F1F;
+}
+
+.icone-voltar {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Imagem destaque 1:1 */
+.caixa-destaque-produto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 1.05rem;
+  background-color: #161618;
+  border: 0.0625rem solid rgba(22, 22, 24, 0.1);
+  border-top: 0.22rem solid #B11F1F;
+  box-shadow: 0 0.4rem 1.15rem rgba(22, 22, 24, 0.14);
+  overflow: hidden;
+}
+
+.imagem-destaque-produto {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imagem-destaque-produto[src=""] {
+  display: none;
+}
+
+.placeholder-destaque-produto {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: #b8b8c2;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.placeholder-destaque-produto .material-symbols-outlined {
+  font-size: 2.0rem;
+  color: #B11F1F;
+}
+
+/* Card de informações abaixo da imagem */
+.card-informacoes-produto {
+  background-color: #ffffff;
+  border-radius: 1.05rem;
+  border: 0.0625rem solid rgba(22, 22, 24, 0.08);
+  box-shadow: 0 0.3rem 1.0rem rgba(22, 22, 24, 0.06);
+  padding: 1.0rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.topo-nome-produto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nome-produto-detalhe {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #161618;
+  line-height: 1.25;
+}
+
+.subtitulo-produto-detalhe {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #B11F1F;
+  line-height: 1.2;
+}
+
+.bloco-valor-produto {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.75rem;
+  background-color: #f2f2f4;
+}
+
+.rotulo-valor-produto {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #52525b;
+}
+
+.valor-total-produto {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #2ECC71;
+  letter-spacing: 0.02rem;
+}
+
+/* Controle de quantidade (mínimo 1) */
+.bloco-quantidade-produto {
+  background-color: #161618;
+  border-radius: 0.8rem;
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.info-quantidade-produto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.titulo-quantidade-produto {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.sub-quantidade-produto {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.64rem;
+  font-weight: 400;
+  color: #b8b8c2;
+  line-height: 1.2;
+}
+
+.controle-quantidade-produto {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.btn-qtd-produto {
+  width: 2.0rem;
+  height: 2.0rem;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.55rem;
+  background-color: #26262b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-qtd-produto:active {
+  transform: scale(0.94);
+  background-color: #B11F1F;
+}
+
+.card-informacoes-produto.em-carregamento-carrinho .btn-qtd-produto {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.icone-qtd-produto {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.valor-qtd-produto {
+  min-width: 1.5rem;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* Botão adicionar ao carrinho */
+.botao-adicionar-carrinho {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border: none;
+  border-radius: 0.7rem;
+  background-color: #2ECC71;
+  color: #161618;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(46, 204, 113, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.botao-adicionar-carrinho:active:not(:disabled) {
+  transform: scale(0.97);
+  background-color: #25b060;
+}
+
+.botao-adicionar-carrinho.carregando,
+.botao-adicionar-carrinho:disabled {
+  background-color: #161618;
+  color: #ffffff;
+  box-shadow: 0 0.25rem 0.75rem rgba(22, 22, 24, 0.22);
+  cursor: not-allowed;
+  opacity: 0.95;
+}
+
+.botao-adicionar-carrinho.carregando .icone-carrinho-produto {
+  color: #2ECC71;
+  animation: girar-carregando-carrinho 0.9s linear infinite;
+}
+
+@keyframes girar-carregando-carrinho {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.icone-carrinho-produto {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Pop-up suave de confirmação */
+.popup-carrinho-produto {
+  position: fixed;
+  bottom: 4.5rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  z-index: 1100;
+  background-color: #161618;
+  color: #ffffff;
+  border: 0.0625rem solid rgba(46, 204, 113, 0.45);
+  border-left: 0.28rem solid #2ECC71;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.28);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.popup-carrinho-produto.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.icone-popup-carrinho {
+  font-size: 1.15rem;
+  color: #2ECC71;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.texto-popup-carrinho {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+/* Descrição básica abaixo do botão adicionar ao carrinho */
+.bloco-descricao-produto {
+  padding-top: 0.75rem;
+  border-top: 0.0625rem solid rgba(22, 22, 24, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.titulo-descricao-produto {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #161618;
+  line-height: 1.25;
+}
+
+.texto-descricao-produto {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #52525b;
+  line-height: 1.45;
+}
+
+/* Barra fixa na parte de baixo da tela */
+.barra-inferior {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 3.8rem;
+  padding: 0.35rem 0.75rem;
+  background-color: #161618;
+  border-radius: 1.0rem 1.0rem 0 0;
+  box-shadow: 0 -0.4rem 1.2rem rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.4rem;
+}
+
+.item-barra {
+  flex: 1;
+  height: 100%;
+  text-decoration: none;
+  color: #b8b8c2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.item-barra:active {
+  transform: scale(0.95);
+}
+
+.item-barra.ativo {
+  color: #B11F1F;
+}
+
+.caixa-icone-barra {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bolinha-carrinho-aviso {
+  position: absolute;
+  top: -0.12rem;
+  right: -0.22rem;
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 999rem;
+  background-color: #ff2e2e;
+  box-shadow: 0 0 0 0.1rem #161618;
+  pointer-events: none;
+}
+
+.bolinha-carrinho-aviso[hidden] {
+  display: none;
+}
+
+.icone-barra {
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.texto-barra {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02rem;
+  line-height: 1.1;
+}
