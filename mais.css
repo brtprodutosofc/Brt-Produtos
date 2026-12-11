@@ -1030,6 +1030,10 @@ svg {
   border-color: #B11F1F;
 }
 
+.card-categoria-explorar-largo {
+  grid-column: 1 / -1;
+}
+
 .caixa-icone-categoria {
   width: 2.05rem;
   height: 2.05rem;
