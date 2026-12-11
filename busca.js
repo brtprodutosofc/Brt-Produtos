@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pageshow", atualizarBolinhaCarrinho);
 });
 
-// Sistema de busca em tempo real (camisetas, adesivos, repertório e CDs)
+// Sistema de busca em tempo real (camisetas, adesivos, outros produtos, repertório e CDs)
 document.addEventListener("DOMContentLoaded", () => {
   const inputBusca = document.getElementById("input-busca-site");
   const btnLimpar = document.getElementById("btn-limpar-busca");
@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tipo: "produto",
       categoria: "Adesivo",
       titulo: "Adesivo Brota Tchuca Oficial",
-      detalhe: "A partir de R$ 15,00",
+      detalhe: "A partir de R$ 15,00 (Normal e Holográfico)",
       destaquePreco: true,
       imagem: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/ads-brota-tchuca-oficial.png",
       link: "detalhe-adesivo01.html?modelo=1",
@@ -178,6 +178,18 @@ document.addEventListener("DOMContentLoaded", () => {
       textoBotao: "Ver produto",
       iconeBotao: "arrow_forward",
       palavrasChave: "adesivo adesivos holografico holograficos furta-cor brilho sticker carro som laminacao pequeno grande brota tchuca"
+    },
+    {
+      tipo: "produto",
+      categoria: "Outros Produtos",
+      titulo: "Copo Térmico 400ML Com Abridor",
+      detalhe: "R$ 89,90",
+      destaquePreco: true,
+      imagem: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/copo-termico-473ml.png",
+      link: "copo-termico-473ml.html",
+      textoBotao: "Ver produto",
+      iconeBotao: "arrow_forward",
+      palavrasChave: "copo termico copos bebida gelada quente outros produtos brota tchuca oficial"
     },
     {
       tipo: "repertorio",
