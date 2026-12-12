@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       tipo: "produto",
       categoria: "Outros Produtos",
-      titulo: "Copo Térmico 400ML Com Abridor",
+      titulo: "Copo Térmico 473ML Com Abridor",
       detalhe: "R$ 89,90",
       destaquePreco: true,
       imagem: "https://raw.githubusercontent.com/brtprodutosofc/Data-Base-Img/main/copo-termico-473ml.png",
