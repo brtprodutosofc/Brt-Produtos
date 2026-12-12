@@ -548,6 +548,75 @@ svg {
   line-height: 1;
 }
 
+/* Container diferenciado: Como aplicar o adesivo */
+.container-como-aplicar {
+  background-color: #161618;
+  color: #ffffff;
+  border-radius: 0.95rem;
+  border: 0.0625rem solid rgba(46, 204, 113, 0.28);
+  border-top: 0.22rem solid #B11F1F;
+  box-shadow: 0 0.35rem 1.0rem rgba(22, 22, 24, 0.14);
+  padding: 0.85rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cabecalho-como-aplicar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.caixa-icone-aplicar {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.68rem;
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #2ECC71;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.caixa-icone-aplicar .material-symbols-outlined {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.selo-como-aplicar {
+  display: block;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+  color: #2ECC71;
+  line-height: 1.2;
+}
+
+.titulo-como-aplicar {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-top: 0.08rem;
+}
+
+.texto-como-aplicar {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.73rem;
+  font-weight: 400;
+  color: #d4d4dc;
+  line-height: 1.48;
+}
+
+.texto-como-aplicar strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
 /* Pop-up suave de confirmação */
 .popup-carrinho-adesivo {
   position: fixed;
