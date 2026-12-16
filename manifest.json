@@ -1,0 +1,16 @@
+{
+  "name": "brtprodutos — Brota Tchuca Oficial",
+  "short_name": "brtprodutos",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161618",
+  "theme_color": "#161618",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/brtprodutosofc/Brt-Produtos/refs/heads/main/CAPA%20BROTA%20TCHUCA%202.0%20(1).jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
