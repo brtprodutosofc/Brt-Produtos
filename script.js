@@ -58,6 +58,154 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+// Registro do Service Worker (PWA) e banner suave com botão fechar + intervalo de 2 dias
+(() => {
+  const CHAVE_FECHADO_EM = "brt_pwa_banner_fechado_em";
+  const CHAVE_INSTALADO = "brt_pwa_instalado";
+  const DOIS_DIAS_MS = 2 * 24 * 60 * 60 * 1000; // 48 horas em milissegundos
+  const ATRASO_EXIBICAO_MS = 3500; // Aparece suavemente após 3,5 segundos
+
+  let eventoInstalacaoDiferido = null;
+  let timerExibicao = null;
+  let bannerVisivel = false;
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  function jaEstaInstalado() {
+    try {
+      const modoStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true;
+
+      if (modoStandalone) {
+        localStorage.setItem(CHAVE_INSTALADO, "true");
+        return true;
+      }
+
+      return localStorage.getItem(CHAVE_INSTALADO) === "true";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function dentroDoCooldownDoisDias() {
+    try {
+      const bruto = localStorage.getItem(CHAVE_FECHADO_EM);
+      if (!bruto) return false;
+      const fechadoEm = Number(bruto);
+      if (!Number.isFinite(fechadoEm) || fechadoEm <= 0) return false;
+      return (Date.now() - fechadoEm) < DOIS_DIAS_MS;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function registrarFechamentoDoisDias() {
+    try {
+      localStorage.setItem(CHAVE_FECHADO_EM, String(Date.now()));
+    } catch (_) {}
+  }
+
+  function marcarComoInstalado() {
+    try {
+      localStorage.setItem(CHAVE_INSTALADO, "true");
+      localStorage.removeItem(CHAVE_FECHADO_EM);
+    } catch (_) {}
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    eventoInstalacaoDiferido = e;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    marcarComoInstalado();
+    eventoInstalacaoDiferido = null;
+    const banner = document.getElementById("banner-instalar-pwa");
+    if (banner) {
+      banner.classList.remove("visivel");
+      banner.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const banner = document.getElementById("banner-instalar-pwa");
+    const btnFechar = document.getElementById("btn-fechar-banner-pwa");
+    const btnInstalar = document.getElementById("btn-instalar-pwa");
+    const textoBotaoInstalar = document.getElementById("texto-botao-instalar-pwa");
+    const descBanner = document.getElementById("desc-banner-pwa");
+
+    if (!banner || !btnFechar || !btnInstalar) return;
+    if (jaEstaInstalado() || dentroDoCooldownDoisDias()) return;
+
+    function esconderBanner(salvarCooldown) {
+      clearTimeout(timerExibicao);
+      bannerVisivel = false;
+      banner.classList.remove("visivel");
+      banner.setAttribute("aria-hidden", "true");
+      if (salvarCooldown) {
+        registrarFechamentoDoisDias();
+      }
+    }
+
+    function mostrarBannerSuave() {
+      if (bannerVisivel || jaEstaInstalado() || dentroDoCooldownDoisDias()) return;
+      bannerVisivel = true;
+      banner.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          banner.classList.add("visivel");
+        });
+      });
+    }
+
+    timerExibicao = setTimeout(mostrarBannerSuave, ATRASO_EXIBICAO_MS);
+
+    btnFechar.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      esconderBanner(true);
+    });
+
+    btnInstalar.addEventListener("click", async (e) => {
+      e.preventDefault();
+
+      if (eventoInstalacaoDiferido) {
+        const promptAtual = eventoInstalacaoDiferido;
+        eventoInstalacaoDiferido = null;
+        promptAtual.prompt();
+
+        try {
+          const escolha = await promptAtual.userChoice;
+          if (escolha && escolha.outcome === "accepted") {
+            marcarComoInstalado();
+            esconderBanner(false);
+          } else {
+            registrarFechamentoDoisDias();
+            esconderBanner(false);
+          }
+        } catch (_) {
+          esconderBanner(false);
+        }
+        return;
+      }
+
+      if (textoBotaoInstalar) {
+        textoBotaoInstalar.textContent = "Ver como instalar";
+      }
+      if (descBanner) {
+        descBanner.textContent =
+          "Toque nos 3 pontinhos (⋮) do navegador e escolha 'Instalar aplicativo' ou 'Adicionar à tela inicial'.";
+      }
+    });
+  });
+})();
+
 // Carrossel automático de frases no topo
 document.addEventListener("DOMContentLoaded", () => {
   const frases = document.querySelectorAll(".frase-topo");
